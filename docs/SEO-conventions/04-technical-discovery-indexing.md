@@ -40,6 +40,14 @@ Server-side rendering or pre-rendering still helps, because the site is faster f
 
 Source: [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), documentation index date 4 March 2026.
 
+### Frontier AI crawlers do not render JavaScript
+
+Study, as cited by the [2027 roadmap](10-yol-haritasi-2027.md). Vercel/MERJ's crawler measurement found that OAI-SearchBot, ChatGPT-User, GPTBot, ClaudeBot, and PerplexityBot do not execute JavaScript. Copy, price, and author text that exist only after a client-side fetch are invisible to those bots. The roadmap scores raw HTML 10 for frontier AI GEO and 7 for Google SEO, because Google can render and still recommends server rendering.
+
+The practical test is `curl` of the URL, and the same request with the search bot's user agent. The title and the main text have to be in that response. Navigation has to be an `<a href>`, not a click handler that only the browser runs.
+
+Blocking the search bot is a different failure. OpenAI's documentation says a site that disallows OAI-SearchBot is not shown in ChatGPT search answers. Perplexity and Anthropic document the same kind of loss for their search bots. The roadmap says those robots changes show up in about 24 hours. Training bots (GPTBot, ClaudeBot, Google-Extended) are a separate decision and, on those companies' docs, do not control search inclusion. Google-Extended does not control Google Search.
+
 ### Canonicals and JavaScript
 
 Set `rel="canonical"` in the original HTML. If JavaScript also sets it, it must set the same URL, and there must be only one canonical tag. Conflicting or duplicate canonicals produce unexpected choices. If the canonical cannot be in the HTML, omit it from the HTML and set it only with JavaScript.

@@ -121,7 +121,7 @@ The methods that did the most, with small edits rather than a full rewrite:
 
 Across the benchmark, those three methods were in the range of **30–40% relative improvement on Position-Adjusted Word Count** and **15–30% on Subjective Impression**. The paper's table summary says the best methods improved on the baseline by **41%** (Position-Adjusted Word Count) and **29%** (Subjective Impression).
 
-Keyword stuffing, the classic SEO habit they tested, had little or no improvement on their engine. On Perplexity it was often negative.
+Keyword stuffing, the classic SEO habit they tested, did not help. The paper's prose calls the gain little or none. The score table the roadmap prints puts stuffing at 17.8 against a 19.5 baseline, about 9 percent worse. On Perplexity it was often negative.
 
 Other methods they tried — a more authoritative tone, simpler language, fluency edits, unique words, technical terms — were weaker and more dependent on the query type. The paper's best-category table, which is descriptive of their tags:
 
@@ -159,7 +159,55 @@ On Perplexity, the best methods improved about **22%** on Position-Adjusted Word
 
 Use the paper as evidence that, in the engines they tested, concrete and sourced statements were more likely to be carried into the answer than keyword-dense prose, and that this effect depended on the kind of question. On a Google property, those concrete statements earn their place because a reader needs them. See [people-first content](02-people-first-content-eeat-ymyl.md) and [Google's generative AI guide](08-google-generative-ai-features.md).
 
-## 4. Figures this folder does not treat as established
+## 4. Figures the 12 December 2026 roadmap adds
+
+The [roadmap](10-yol-haritasi-2027.md) prints a research summary. These rows are what that page states. They do not replace the method notes above. The page itself says the Ahrefs and Seer numbers are correlations, and that the `llms.txt` count is one site over three days.
+
+### GEO-bench scores, not only the relative range
+
+The KDD paper's position-adjusted word score has a baseline of 19.5 on the roadmap's chart. The per-method scores it prints match the paper's table:
+
+| Edit | Score | Change versus 19.5 |
+| --- | --- | --- |
+| Quotation | 27.8 | +43% |
+| Statistics | 25.9 | +33% |
+| Fluency | 25.1 | +29% |
+| Cite sources | 24.9 | +28% |
+| Technical terms | 23.1 | +18% |
+| Plain language | 22.2 | +14% |
+| Authoritative tone | 21.8 | +12% |
+| Unique words | 20.7 | +6% |
+| Keyword stuffing | 17.8 | −9% |
+
+The 30–40 percent band in section 3 is the paper's summary of its leading methods. The table above is the same experiment, one method at a time. Keyword stuffing is below the unedited page, which is stronger than "little or no gain."
+
+### Other measurements the roadmap names
+
+| Claim on the page | Figure | Named source |
+| --- | --- | --- |
+| Organic CTR when an AI Overview is present, September 2025 | 0.61%, against 1.62% with no overview | Seer Interactive, September 2025 update |
+| Organic clicks when the brand is cited in the overview | +35% | Seer Interactive |
+| Cited pages are fresher than the organic results | 25.7% fresher | Ahrefs, 17 million citations, July 2025 |
+| An LLM visitor versus an organic visitor | 4.4× the value | Semrush |
+| An AI repeats the same brand list on a second trial | under 1 in 100 | SparkToro, 27 January 2026 |
+| Verified bot requests that fetched `llms.txt` | 10 of 440 | AI Visibility Census, 1 November 2026, one site, three days |
+| Spearman correlation with AI Overview visibility, 75,000 brands | branded mentions 0.664; branded anchors 0.527; branded search 0.392; Domain Rating 0.326; referring domains 0.295; backlinks 0.218; branded ad traffic 0.216 | Ahrefs |
+
+The September 2025 Seer snapshot (0.61% versus 1.62%) is an earlier cut than the panel in section 1, which runs through February 2026 and shows a later rebound. Quote the date with the number.
+
+Profound, 680 million citations, August 2024 through June 2025, share of all citations for the three sources the roadmap lists:
+
+| Platform | Top three sources on the page |
+| --- | --- |
+| ChatGPT | Wikipedia 7.8%, Reddit 1.8%, Forbes 1.1% |
+| Google AI Overviews | Reddit 2.2%, YouTube 1.9%, Quora 1.5% |
+| Perplexity | Reddit 6.6%, YouTube 2.0%, Gartner 1.0% |
+
+Those shares are of citations, not a recommendation to write for Reddit. The roadmap's own mention checks are real participation, not purchased or fake accounts. Google's guide still says manufactured mentions are not the quality signal. See [spam policies](03-spam-policies-and-ai-content.md).
+
+Vercel/MERJ, cited for crawler behavior rather than for a traffic percentage: OAI-SearchBot, ChatGPT-User, GPTBot, ClaudeBot, and PerplexityBot do not render JavaScript. That claim is applied in [technical discovery](04-technical-discovery-indexing.md).
+
+## 5. Figures this folder does not treat as established
 
 - A universal zero-click rate for "AI search" in 2026. The studies above measure different actions (any click, position-1 CTR, brand CTR).
 - A stable top-10 citation-overlap rate. The published range, under different methods, runs from the mid-teens to about three quarters.

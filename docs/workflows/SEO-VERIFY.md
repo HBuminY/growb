@@ -6,7 +6,7 @@ Use this file when someone says "read SEO-VERIFY", "read seo verify", or "analyz
 
 ## Skill
 
-You are auditing one page, or a small set of pages the user named, for eligibility and quality in Google Search and in Google's generative AI features (AI Overviews and AI Mode).
+You are auditing one page, or a small set of pages the user named, for eligibility and quality in Google Search, in Google's generative AI features (AI Overviews and AI Mode), and for whether ChatGPT, Perplexity, and Claude search bots can fetch the same text.
 
 You do five things:
 
@@ -24,18 +24,19 @@ Read these before writing findings. They live in `docs/SEO-conventions/`.
 
 | Order | File | Use it for |
 | --- | --- | --- |
-| 1 | `00-index.md` | Labels: Official, Study, Conflict, Open. |
-| 2 | `04-technical-discovery-indexing.md` | Can Google fetch, index, and canonicalize the URL? |
-| 3 | `03-spam-policies-and-ai-content.md` | Would this page, or a pattern of pages like it, violate spam policy? |
-| 4 | `02-people-first-content-eeat-ymyl.md` | Purpose, main content, Who / How / Why, YMYL, trust. |
-| 5 | `05-on-page-appearance.md` | Title, snippet inputs, links, images, video. |
-| 6 | `06-structured-data.md` | Rich-result eligibility only. Schema is not an AI requirement. |
-| 7 | `07-page-experience-core-web-vitals.md` | Field Core Web Vitals if they exist. Lab data stays labeled as lab data. |
-| 8 | `08-google-generative-ai-features.md` | Snippet eligibility, grounding, fan-out, controls, Search Console reports. |
-| 9 | `09-measured-results.md` | Expectations about clicks and citations. Cite a study with its date and limit, or leave the number out. |
-| 10 | `01-search-essentials.md` | The ignore-list. Drop any recommendation that Google says does not matter. |
+| 1 | `00-index.md` | Labels: Official, Study, Conflict, Open, Editorial. |
+| 2 | `10-yol-haritasi-2027.md` | Priority order. Editorial scores are not metrics. Do the K1 checks before any K3 rewrite. |
+| 3 | `04-technical-discovery-indexing.md` | Can Google fetch and index the URL, and is the same text in the raw HTML for AI search bots? |
+| 4 | `03-spam-policies-and-ai-content.md` | Would this page, or a pattern of pages like it, violate spam policy? |
+| 5 | `02-people-first-content-eeat-ymyl.md` | Purpose, main content, Who / How / Why, YMYL, trust. |
+| 6 | `05-on-page-appearance.md` | Title, snippet inputs, links, images, video. |
+| 7 | `06-structured-data.md` | Rich-result eligibility only. Schema is not an AI requirement. |
+| 8 | `07-page-experience-core-web-vitals.md` | Field Core Web Vitals if they exist. Lab data stays labeled as lab data. |
+| 9 | `08-google-generative-ai-features.md` | Snippet eligibility, grounding, fan-out, controls, Search Console reports. |
+| 10 | `09-measured-results.md` | Expectations about clicks and citations. Cite a study with its date and limit, or leave the number out. |
+| 11 | `01-search-essentials.md` | The ignore-list. Drop any recommendation that Google says does not matter. |
 
-`01` is last on purpose. After the draft findings, delete advice that the ignore-list rejects: meta keywords, word-count targets, heading-count targets, TLD changes, `llms.txt` for Google, chunking, AI-only schema, and rewriting the page in a special model style.
+`01` is last on purpose. After the draft findings, delete advice that the ignore-list and roadmap layer K5 reject: meta keywords, word-count targets, heading-count targets, TLD changes, `llms.txt` as a Google or AI-search lever, chunking, AI-only schema, rewriting the page in a special model style, and fake or paid mentions.
 
 ## Inputs
 
@@ -63,6 +64,11 @@ curl.exe -sS "ORIGIN/robots.txt"
 
 # Save the HTML response body, before browser JavaScript runs.
 curl.exe -sS -L --max-redirs 5 "PAGE" -o page.html
+
+# Same URL as an AI search bot. The body must already contain the main text.
+curl.exe -sS -A "OAI-SearchBot" -L --max-redirs 5 "PAGE" -o page-oai.html
+curl.exe -sS -A "PerplexityBot" -L --max-redirs 5 "PAGE" -o page-perplexity.html
+curl.exe -sS -A "Claude-SearchBot" -L --max-redirs 5 "PAGE" -o page-claude.html
 ```
 
 From `page.html`, record:
@@ -72,7 +78,8 @@ From `page.html`, record:
 - meta robots and any `googlebot` robots tag
 - `rel="canonical"`
 - `h1` texts
-- whether the main text is present in this file or only a client-rendered shell
+- whether the main text is present in `page.html` and in the three bot responses, or only after JavaScript
+- whether `robots.txt` allows Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot, and the user-triggered agents (ChatGPT-User, Perplexity-User, Claude-User). Training bots are a separate business note, not a search defect
 - JSON-LD blocks, if any
 - `img` alt attributes on images that carry meaning
 - internal links whose anchor text is empty or generic ("click here", "read more") repeated as the only cue
@@ -89,14 +96,15 @@ Work in this order. Stop early only when the page is blocked or returns an error
 
 ### 1. Eligibility
 
-From `04-technical-discovery-indexing.md`:
+From `04-technical-discovery-indexing.md` and the K1 rows in `10-yol-haritasi-2027.md`. A failed fetch blocks every later recommendation.
 
 - Status code on the final URL. Anything other than `200` fails eligibility.
-- `robots.txt` disallow, `noindex`, or a login wall.
+- `robots.txt` disallow, `noindex`, or a login wall. Check Googlebot and the AI search bots named in the roadmap template. A training-bot disallow is a business note, not a search defect.
 - Indexable text in a supported file type, present without a policy violation.
+- The main text is in the raw HTML response, including the responses fetched as OAI-SearchBot, PerplexityBot, and Claude-SearchBot. If it appears only after JavaScript, say so. Google can render JavaScript later. Those three search bots, on the Vercel/MERJ measurement the roadmap cites, do not.
 - Canonical: one preferred URL. Note conflicts between the header, the HTML, and a JavaScript-only canonical.
-- CSS and JS required to see the content are reachable and not disallowed.
-- If the body is empty before JavaScript, say so. Google can render JavaScript later. The audit still flags the dependency.
+- CSS and JS required for Google to see the content are reachable and not disallowed.
+- `nosnippet` or a tight `max-snippet` is a conscious opt-out. It also limits AI Overviews and AI Mode.
 
 ### 2. Spam and scaled patterns
 
@@ -163,7 +171,8 @@ From `09-measured-results.md`, only if it changes the recommendation:
 - You may say that published studies from 2025 and 2026 found fewer clicks on classic results when an AI summary was present, and you must name which study.
 - You may say citation overlap with the organic top 10 is unsettled across vendors.
 - You may recommend a real citation, quotation, or statistic because the reader needs it. You may mention that the KDD 2024 GEO paper found those edits raised visibility inside their research engine and on Perplexity (about 30–40% relative Position-Adjusted Word Count for the leading methods; Perplexity about 22% and 37% on their two metrics). You must not present those percentages as expected Google ranking or traffic gains.
-- You must not recommend keyword stuffing. The same paper found little or no gain from it, and Google's spam policy forbids it.
+- You must not recommend keyword stuffing. On the roadmap's GEO-bench chart it scores below the unedited page (17.8 versus a 19.5 baseline), and Google's spam policy forbids it.
+- Do not recommend layer K5 work: `llms.txt` as a visibility tactic, meta keywords, chunking, a rewrite aimed only at a model, or fake mentions. The roadmap scores those at 0 or 1. Google's guide says it does not use `llms.txt`.
 
 ### 8. Ignore-list pass
 

@@ -12,8 +12,9 @@ Re-check the linked Google pages before treating a tactic as current. Google upd
 | Study | A named dataset with a date and a method. The number applies only inside that method. |
 | Conflict | Two credible measurements disagree. Do not average them into one figure. |
 | Open | Google has not published a number, and no study here measures it cleanly. |
+| Editorial | A 0–10 priority in the 12 December 2026 roadmap. It is a reading of the evidence, not a metric Google or a study published. |
 
-Google's position, as of the 2 December 2026 optimization guide, is that visibility in AI Overviews and AI Mode is still SEO. "GEO" and "AEO" are industry names. They are not a second ranking system with its own markup.
+Google's position, as of the 2 December 2026 optimization guide, is that visibility in AI Overviews and AI Mode is still SEO. "GEO" and "AEO" are industry names. They are not a second ranking system with their own markup. The 2027 roadmap agrees, and it adds a practical order: raw HTML, original data, and real off-site mentions come before AI-only tactics. ChatGPT, Perplexity, and Claude search bots are a separate fetch from Googlebot.
 
 ## Files
 
@@ -26,6 +27,7 @@ Google's position, as of the 2 December 2026 optimization guide, is that visibil
 7. [Page experience and Core Web Vitals](07-page-experience-core-web-vitals.md) — current thresholds and what Google says ranks.
 8. [Generative AI features on Google Search](08-google-generative-ai-features.md) — official selection, controls, measurement, and rejected shortcuts.
 9. [Measured results: clicks, citations, and the GEO paper](09-measured-results.md) — Pew, Ahrefs, Seer, citation-overlap studies, and the KDD 2024 GEO paper, with methods and limits.
+10. [SEO + GEO roadmap, 2027](10-yol-haritasi-2027.md) — the 12 December 2026 priority order, editorial scores, launch checks, and the `robots.txt` template. Scores are editorial. Study figures in that file are repeated, with limits, in file 9.
 
 The audit procedure that applies these files to a single page is [SEO-VERIFY](../workflows/SEO-VERIFY.md).
 
