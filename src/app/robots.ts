@@ -16,7 +16,7 @@ const searchAgents = [
 const trainingAgents = ["GPTBot", "ClaudeBot", "Google-Extended"];
 
 /**
- * Matches the robots.txt template in docs/SEO-conventions/10-yol-haritasi-2027.md.
+ * Matches the robots.txt template in docs/SEO-conventions/10-seo-geo-roadmap-2027.md.
  * Training bots stay allowed unless ROBOTS_ALLOW_TRAINING=false.
  * That switch does not change search visibility. There is no /admin disallow:
  * that path does not exist, and a disallow is not a noindex.

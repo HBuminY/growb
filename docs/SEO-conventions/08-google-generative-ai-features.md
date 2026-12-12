@@ -4,7 +4,7 @@ Official. Sources retrieved 12 December 2026.
 
 This file is Google's account of AI Overviews, AI Mode, and related features. Measured click and citation studies are in [measured results](09-measured-results.md). Where a study and this file disagree, this file is the rule for what to implement on Google. The study is evidence about user behavior or about a different engine.
 
-ChatGPT, Perplexity, and Claude are not covered by this Google guide. Their search bots have to be allowed in `robots.txt`, and they do not render JavaScript. That fetch rule, and the order of work across all four surfaces, is in the [2027 roadmap](10-yol-haritasi-2027.md). Google's December 2026 guide still says AI Overviews and AI Mode add no extra markup requirement on top of ordinary SEO.
+ChatGPT, Perplexity, and Claude are not covered by this Google guide. Their search bots have to be allowed in `robots.txt`, and they do not render JavaScript. That fetch rule, and the order of work across all four surfaces, is in the [2027 roadmap](10-seo-geo-roadmap-2027.md). Google's December 2026 guide still says AI Overviews and AI Mode add no extra markup requirement on top of ordinary SEO.
 
 Primary sources:
 

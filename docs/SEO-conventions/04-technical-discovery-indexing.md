@@ -42,7 +42,7 @@ Source: [JavaScript SEO basics](https://developers.google.com/search/docs/crawli
 
 ### Frontier AI crawlers do not render JavaScript
 
-Study, as cited by the [2027 roadmap](10-yol-haritasi-2027.md). Vercel/MERJ's crawler measurement found that OAI-SearchBot, ChatGPT-User, GPTBot, ClaudeBot, and PerplexityBot do not execute JavaScript. Copy, price, and author text that exist only after a client-side fetch are invisible to those bots. The roadmap scores raw HTML 10 for frontier AI GEO and 7 for Google SEO, because Google can render and still recommends server rendering.
+Study, as cited by the [2027 roadmap](10-seo-geo-roadmap-2027.md). Vercel/MERJ's crawler measurement found that OAI-SearchBot, ChatGPT-User, GPTBot, ClaudeBot, and PerplexityBot do not execute JavaScript. Copy, price, and author text that exist only after a client-side fetch are invisible to those bots. The roadmap scores raw HTML 10 for frontier AI GEO and 7 for Google SEO, because Google can render and still recommends server rendering.
 
 The practical test is `curl` of the URL, and the same request with the search bot's user agent. The title and the main text have to be in that response. Navigation has to be an `<a href>`, not a click handler that only the browser runs.
 

@@ -1,9 +1,9 @@
-# Marka
+# Brand
 
-Kaynak: [GrowB Marka Kimliği Kılavuzu](https://www.canva.com/design/DAHdjUH1O1Y/4P7Ob0yw-AsCc0YO8ux5mg/view), 13 Aralık 2026’da okunan 8 sayfa. Paylaşım bağlantısı `https://canva.link/3keeycmv5wpkvh7` bu dosyaya açılıyor.
+Source: the [GrowB brand identity guide](https://www.canva.com/design/DAHdjUH1O1Y/4P7Ob0yw-AsCc0YO8ux5mg/view), eight pages read on 13 December 2026. The share link `https://canva.link/3keeycmv5wpkvh7` opens that file.
 
-Kılavuz bir yazı tipi ailesinin adını vermiyor. “Geometrik sans-serif başlık, okunaklı gövde” diyor. Sitede başlık Montserrat, gövde Source Sans 3. İkisi de Latin Extended taşır, Türkçe karakterler için bu şart.
+The guide does not name a typeface. It asks for a geometric sans-serif for headings and a readable face for body text. The site uses Montserrat for headings and Source Sans 3 for body. Both include Latin Extended, which Turkish needs.
 
-1. [Kimlik ve konum](01-kimlik.md)
-2. [Renk, tipografi, logo](02-gorsel-sistem.md)
-3. [Ses ve yasaklar](03-ses.md)
+1. [Identity and position](01-identity.md)
+2. [Color, type, and logo](02-visual-system.md)
+3. [Voice and refusals](03-voice.md)

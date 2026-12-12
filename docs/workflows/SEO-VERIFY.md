@@ -4,7 +4,7 @@ Workflow name: `SEO-VERIFY`
 
 Use this file when someone says "read SEO-VERIFY", "read seo verify", or "analyze this page accordingly." Read this file first, then the convention files it names. The conventions are the rules. This file is the order of work and the shape of the report.
 
-The priority order is the 12 December 2026 roadmap in `docs/SEO-conventions/10-yol-haritasi-2027.md`. Work from K1 to K5. A K3 or K4 suggestion does not appear while a K1 fetch failure is open.
+The priority order is the 12 December 2026 roadmap in `docs/SEO-conventions/10-seo-geo-roadmap-2027.md`. Work from K1 to K5. A K3 or K4 suggestion does not appear while a K1 fetch failure is open.
 
 ## Skill
 
@@ -32,7 +32,7 @@ Read these before writing findings. They live in `docs/SEO-conventions/`.
 | Order | File | Use it for |
 | --- | --- | --- |
 | 1 | `00-index.md` | Labels: Official, Study, Conflict, Open, Editorial. |
-| 2 | `10-yol-haritasi-2027.md` | Layer order, the three first levers, the `robots.txt` template, and which checks were actually visible. |
+| 2 | `10-seo-geo-roadmap-2027.md` | Layer order, the three first levers, the `robots.txt` template, and which checks were actually visible. |
 | 3 | `04-technical-discovery-indexing.md` | Google's three technical requirements, canonicals, and the frontier-bot JavaScript limit. |
 | 4 | `03-spam-policies-and-ai-content.md` | Scaled content, stuffing, link spam, and manipulation of AI answers. |
 | 5 | `02-people-first-content-eeat-ymyl.md` | Purpose, main content, Who / How / Why, YMYL. E-E-A-T is not a ranking factor. |
@@ -111,7 +111,7 @@ Do not invent the 18 launch-checklist lines that were behind the roadmap's phase
 
 ### 1. K1, foundation
 
-From `04-technical-discovery-indexing.md` and `10-yol-haritasi-2027.md`. These are blocking when they fail.
+From `04-technical-discovery-indexing.md` and `10-seo-geo-roadmap-2027.md`. These are blocking when they fail.
 
 **Crawl and index (roadmap item 1, 10 / 10).**
 
@@ -138,7 +138,7 @@ If any bullet in this step fails, the report's blocking list is the whole findin
 
 ### 2. K2, highest levers
 
-Only after K1 passes. From `10-yol-haritasi-2027.md`, `02-people-first-content-eeat-ymyl.md`, and `05-on-page-appearance.md`.
+Only after K1 passes. From `10-seo-geo-roadmap-2027.md`, `02-people-first-content-eeat-ymyl.md`, and `05-on-page-appearance.md`.
 
 **Original data (item 6, 9 / 9).** The page should show something a summary of the current top results would not: a method, a sample, a date, a measurement, or first-hand experience. A restatement of common knowledge is the failure Google calls commodity content. There is no word-count target. Dates change only when the content substantially changed.
 
@@ -202,7 +202,7 @@ Use this structure. A finding without a location (heading, element, or URL) is i
 
 Audited: {date}
 Scope: {live URL | HTML response | file | content only}
-Conventions: docs/SEO-conventions, including 10-yol-haritasi-2027.md
+Conventions: docs/SEO-conventions, including 10-seo-geo-roadmap-2027.md
 
 ## Verdict
 {One paragraph. Whether K1 passed. Whether a person would leave satisfied. Whether the raw HTML is something an AI search bot could cite. No ranking prediction. No editorial score quoted as a lift.}

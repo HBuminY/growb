@@ -161,7 +161,7 @@ Use the paper as evidence that, in the engines they tested, concrete and sourced
 
 ## 4. Figures the 12 December 2026 roadmap adds
 
-The [roadmap](10-yol-haritasi-2027.md) prints a research summary. These rows are what that page states. They do not replace the method notes above. The page itself says the Ahrefs and Seer numbers are correlations, and that the `llms.txt` count is one site over three days.
+The [roadmap](10-seo-geo-roadmap-2027.md) prints a research summary. These rows are what that page states. They do not replace the method notes above. The page itself says the Ahrefs and Seer numbers are correlations, and that the `llms.txt` count is one site over three days.
 
 ### GEO-bench scores, not only the relative range
 
