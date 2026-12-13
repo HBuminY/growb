@@ -5,7 +5,7 @@ growbdijital.com is rebuilt as the same agency's site. The services, prices, and
 Done looks like this:
 
 - A visitor understands what GrowB does on the first screen. The motto is there: "İşinizi büyütecek gerçek çözüm sunan ajansınız."
-- Navy ground, cream text, gold only on the button and a short emphasis. The honeycomb stays a mark. The page does not become a game.
+- Crisp white `#FFFFFF` and warm paper `#F4F3EB` surfaces, onyx text and footer `#0C090D`. Sunlit clay `#EFC07B` is the primary button. Autumn leaf `#E67333` is the subtle accent. The header uses `public/brand/growb_logo.svg`. The page does not become a game.
 - Thirteen services, three setup packages, and the legal pages are present. Each service page explains that job. There is no city-by-city copy.
 - The price page shows the amount and the condition that are already public. It does not hide them.
 - Contact shows Mehmet Elma's line, the email, and the hours. A form does not send without KVKK consent.

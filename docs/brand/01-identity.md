@@ -8,7 +8,7 @@ The only correct spelling is **GrowB**. The line under it is **Dijital Büyüme 
 
 Wrong: Growb. GROWB, Grow B. Also wrong: rotating, stretching, or recoloring the logo, or placing it on a ground that kills the contrast. Leave clear space around the logo equal to half the height of the B.
 
-The favicon is a temporary gold G on navy. It is not the official logo. When the logo file arrives, use that. Do not draw a substitute mark.
+The header and footer render the exact supplied logo lockup from `public/brand/growb_logo.svg` via `GrowBLogo` (`src/components/growb-logo.tsx`). The favicon in `src/app/icon.tsx` and Open Graph image in `src/app/opengraph-image.tsx` use the exact same tilted 4-cell honeycomb from `public/brand/growb_logo.svg` on onyx.
 
 ## Position
 

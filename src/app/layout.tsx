@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Montserrat, Source_Sans_3 } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Montserrat, Newsreader, Source_Sans_3, Syne } from "next/font/google";
 
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
@@ -23,6 +23,25 @@ const heading = Montserrat({
   weight: ["500", "600", "700"],
   variable: "--font-heading",
 });
+
+const editorial = Newsreader({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  style: ["normal", "italic"],
+  weight: ["400", "500"],
+  variable: "--font-editorial",
+});
+
+const brandSubline = Syne({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  weight: ["400", "500"],
+  variable: "--font-brand-subline",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -57,7 +76,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={site.language}
-      className={cn(sans.variable, heading.variable)}
+      className={cn(
+        sans.variable,
+        heading.variable,
+        editorial.variable,
+        brandSubline.variable,
+      )}
     >
       <body className="flex min-h-dvh flex-col">
         <a
@@ -67,7 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           İçeriğe geç
         </a>
         <SiteHeader />
-        <main id="content" className="mx-auto w-full max-w-2xl flex-1 px-6 py-14 sm:py-20">
+        <main id="content" className="w-full flex-1">
           {children}
         </main>
         <SiteFooter />

@@ -1,3 +1,6 @@
+import { legalPages } from "@/content/legal";
+import { services } from "@/content/services";
+
 export type SitePage = {
   path: string;
   /** Title element. The root template adds " | GrowB" except on the home page. */
@@ -13,10 +16,10 @@ export type SitePage = {
 export const pages = {
   home: {
     path: "/",
-    title: "GrowB",
-    heading: "GrowB",
+    title: "GrowB | Dijital Büyüme Ajansı",
+    heading: "İşinizi büyütecek gerçek çözüm sunan dijital ajansınız.",
     description:
-      "İşinizi büyütecek gerçek çözüm sunan ajansınız. Web sitenizi, reklamınızı ve harita kaydınızı tek elden yürütürüz.",
+      "Web sitenizi, Google ve Instagram reklamlarınızı ve harita kaydınızı tek elden yürütürüz. Açık kapsam, ölçülebilir iş.",
     updated: "2026-12-13",
   },
   about: {
@@ -45,15 +48,65 @@ export const pages = {
     updated: "2026-12-13",
     nav: "İletişim",
   },
+  services: {
+    path: "/hizmetler",
+    title: "Hizmetler",
+    heading: "Hizmetler",
+    description:
+      "Web sitesi, reklam, harita, SEO, içerik, video ve WhatsApp. On üç iş, tek ekip.",
+    updated: "2026-12-13",
+    nav: "Hizmetler",
+  },
+  prices: {
+    path: "/fiyatlar",
+    title: "Fiyatlar",
+    heading: "Fiyatlar",
+    description:
+      "Kuruluş paketleri, aylık yönetim ve tek sayfalık başlangıç. Bedel, KDV ve şartı sayfada yazar.",
+    updated: "2026-12-13",
+    nav: "Fiyatlar",
+  },
 } as const satisfies Record<string, SitePage>;
+
+const publishedOn = "2026-12-13";
 
 export const pageList = [
   pages.home,
+  pages.services,
+  pages.prices,
   pages.about,
   pages.editorial,
   pages.contact,
+  ...services.map((service) => ({
+    path: `/hizmetler/${service.slug}`,
+    title: service.title,
+    heading: service.title,
+    description: service.description,
+    updated: publishedOn,
+  })),
+  ...legalPages.map((page) => ({
+    path: page.path,
+    title: page.title,
+    heading: page.title,
+    description: page.description,
+    updated: page.updated,
+    nav: page.nav,
+  })),
+];
+
+export const headerNav = [
+  pages.services,
+  pages.prices,
+  pages.about,
+  pages.contact,
 ] as const;
 
-export const navPages = [pages.about, pages.editorial, pages.contact] as const;
+export const navPages = headerNav;
+
+export const footerNav = [
+  ...headerNav,
+  pages.editorial,
+  ...legalPages,
+] as const;
 
 export const homeCrumb = { name: "Ana sayfa", path: pages.home.path } as const;

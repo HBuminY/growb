@@ -9,10 +9,12 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <article className="flex flex-col gap-6">
-      <h1 className="type-display">Sayfa bulunamadı</h1>
-      <p>Bu adres sitede yok.</p>
-      <ButtonLink href="/">Ana sayfaya dönün</ButtonLink>
-    </article>
+    <div className="mx-auto w-full max-w-4xl px-6 py-16 sm:px-10 sm:py-24">
+      <article className="flex flex-col gap-6">
+        <h1 className="type-display">Sayfa bulunamadı</h1>
+        <p className="type-lede">Bu adres sitede yok.</p>
+        <ButtonLink href="/">Ana sayfaya dönün</ButtonLink>
+      </article>
+    </div>
   );
 }

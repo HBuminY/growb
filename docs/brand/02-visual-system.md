@@ -1,37 +1,31 @@
 # Color, type, and logo
 
-Hex values and shares come from the guide's color page. The shares are the guide's own approximations.
+The live site uses a sleek editorial palette anchored around `public/brand/growb_logo.svg`: crisp white and warm paper surfaces, deep onyx text and footer, and the logo's sunlit clay and autumn leaf accents.
 
-| Guide name | Hex | Share | Role |
-| --- | --- | --- | --- |
-| Gece mavisi | `#1A1A2E` | ~50% | Main dark ground, and dark text when the ground is light |
-| Koyu lacivert | `#16213E` | ~25% | Secondary surface, cards |
-| Derin kraliyet mavisi | `#0F3460` | ~15% | Headings and structural emphasis |
-| Sıcak bal altını | `#EFC07B` | ~10% | Honeycomb, buttons, short emphasis |
-| Krem / Beyaz | `#F8F7F4` | supporting | Body text that has to stay readable |
+| Name | Hex | Role on the site |
+| --- | --- | --- |
+| White | `#FFFFFF` | Primary page ground (`--background`), popover surface (`--popover`), and cards inside paper bands |
+| Warm paper | `#F4F3EB` | Alternating section bands (`--paper`) and default card surface (`--card`, `--secondary`, `--muted`) |
+| Onyx | `#0C090D` | Primary text (`--foreground`), button text (`--primary-foreground`), and dark footer ground |
+| Graphite | `#66665F` | Secondary and muted text (`--muted-foreground`) |
+| Sunlit clay | `#EFC07B` | Primary CTA button fill (`--primary`) |
+| Autumn leaf | `#E67333` | Status dots, active nav underline, icons, focus ring (`--ring`), pressed button (`--primary-active`) |
 
-Gold is not a body color. Body text is cream on navy. Gold is only the button, a short emphasis, and the honeycomb line.
+Alternating full-bleed `#FFFFFF` and `#F4F3EB` bands separate major sections cleanly, anchored by a deep `#0C090D` onyx footer. Borders use hairline translucent onyx (`rgb(12 9 13 / 0.12)` for `--border` and `0.22` for `--input`). `.dark` repeats the same tokens.
 
-## Theme mapping
-
-The shadcn theme lives in `src/app/globals.css`. The style stays `base-nova`: hairline borders, compact controls, a small radius. The luxury look comes from space, the navy ground, and one gold action, not from a stack of rounded cards.
-
-| Guide role | Variable |
+| Role | Variable |
 | --- | --- |
-| Night-navy ground | `--background` |
-| Cream text | `--foreground` |
-| Dark-navy card | `--card`, `--popover`, `--muted` |
-| Gold button | `--primary` |
-| Navy text on that button | `--primary-foreground` |
-| Deep blue secondary surface | `--secondary`, `--accent` |
-| Cream, slightly quieter | `--muted-foreground` (`#C9C3B6`) |
-| Divider | `--border` (`#31405F`) |
-| Focus ring | `--ring` (`#EFC07B`) |
+| Crisp white ground & popover | `--background`, `--popover` |
+| Warm paper section & card fill | `--paper`, `--card`, `--muted`, `--secondary` |
+| Soft warm hover fill (`#EBE9DF`) | `--accent` |
+| Onyx text & dark footer | `--foreground`, `--primary-foreground`, `--onyx` |
+| Graphite secondary text | `--muted-foreground` |
+| Sunlit clay primary CTA | `--primary` |
+| Pressed button, focus ring, autumn leaf | `--primary-active`, `--ring` |
+| Hairline onyx divider & input border | `--border`, `--input` |
 
-`#C9C3B6` and `#31405F` are not in the guide. One keeps secondary text in the cream family. The other separates a card from the ground. They are not new brand colors. Pressed gold `#E2B06A` is also not in the guide. It is the same gold, darker, for the pressed button.
+Corners are sharp editorial `4px` (`rounded-[4px]` on buttons, inputs, and badges) and `6px` (`rounded-[6px]` on cards and dropdown panels). Shadows stay minimal (`shadow-lg` only on floating dropdowns).
 
-Radius steps are 4, 6, 8, 12, and 16 px. Badges may stay pills. Shadows are effectively off. Separation is a line.
+Headings pair **Montserrat** (700/600, tight tracking) with italic **Newsreader** (`type-serif-accent` and editorial step numerals). Body copy is **Source Sans 3**. The logo subline (`Dijital Büyüme Ajansı`) loads **Syne** (`--font-brand-subline`) so the inline SVG matches `public/brand/growb_logo.svg` verbatim. All four load `latin-ext` for Turkish characters (ğ, ş, ı, İ, ö, ü, ç). Page titles use `type-display`, section titles use `type-title`, and opening paragraphs use `type-lede`.
 
-Headings are Montserrat 700 and 600. Body is Source Sans 3. `latin-ext` is on, because Turkish needs ğ, ş, ı, İ, ö, ü, and ç. Page titles use `type-display`, section titles use `type-title`, and the opening paragraph uses `type-lede`.
-
-The honeycomb stays a thin gold line. A scrolling bee, a pollen counter, and a "fill the hive" game are not part of this identity.
+The header and footer render the exact `public/brand/growb_logo.svg` lockup (`GrowBLogo` in `src/components/growb-logo.tsx`): the tilted 4-cell honeycomb in sunlit clay (`#EFC07B`) over an offset autumn leaf (`#E67333`) shadow, paired with the bold stroked Reem Kufi `GrowB` vector wordmark and `Syne` subline (`#0C090D` on light surfaces, `#F4F3EB` on onyx). The inline honeycomb mark (`GrowBMark`), favicon (`src/app/icon.tsx`), Open Graph image (`src/app/opengraph-image.tsx`), subtle hero/footer watermarks (`GrowBHoneycombWatermark`), `HexDot` eyebrow markers, and the primary button's 2px autumn-leaf offset shadow route the rest of the visual system directly around this logo. A scrolling bee, a pollen counter, and a "fill the hive" game are not part of this identity.
