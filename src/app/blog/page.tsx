@@ -10,7 +10,8 @@ import { Updated } from "@/components/updated";
 import { site } from "@/config/site";
 import { blogIndexPage } from "@/content/blog";
 import { homeCrumb, pages } from "@/content/pages";
-import { listBlogPosts } from "@/lib/blog";
+import { blogPageFromSearchParam } from "@/lib/blog-list";
+import { queryBlogPosts } from "@/lib/blog";
 import { formatUpdated, toIsoDate } from "@/lib/dates";
 import { createMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd, type Crumb } from "@/lib/structured-data";
@@ -24,10 +25,19 @@ export const instant = false;
 
 export const metadata = createMetadata(blogIndexPage);
 
-export default async function BlogIndexPage() {
-  const posts = await listBlogPosts();
-  const blogUpdated =
-    posts.length > 0 ? toIsoDate(posts[0].createdAt) : blogIndexPage.updated;
+export default async function BlogIndexPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ sayfa?: string | string[] }>;
+}) {
+  const page = blogPageFromSearchParam((await searchParams).sayfa);
+  const listed = await queryBlogPosts({ page, filter: "" });
+  const posts = listed?.posts ?? [];
+  const total = listed?.total ?? 0;
+  const pageCount = listed?.pageCount ?? 0;
+  const blogUpdated = listed?.latest
+    ? toIsoDate(listed.latest)
+    : blogIndexPage.updated;
   const whatsappUrl = `https://wa.me/${site.phoneTel.replace("+", "")}`;
 
   return (
@@ -72,7 +82,7 @@ export default async function BlogIndexPage() {
                   Yayınlanan yazı
                 </dt>
                 <dd className="font-heading text-2xl font-bold text-foreground tabular-nums">
-                  {posts.length}
+                  {total}
                 </dd>
               </div>
               <div className="flex flex-col gap-1">
@@ -80,7 +90,7 @@ export default async function BlogIndexPage() {
                   Son yayın
                 </dt>
                 <dd className="font-heading text-base font-semibold text-foreground tabular-nums sm:text-lg">
-                  {posts.length > 0 ? (
+                  {total > 0 ? (
                     <time dateTime={blogUpdated}>
                       {formatUpdated(blogUpdated)}
                     </time>
@@ -113,6 +123,9 @@ export default async function BlogIndexPage() {
               sourceCount: post.sourceCount,
               published: toIsoDate(post.createdAt),
             }))}
+            page={listed?.page ?? page}
+            pageCount={pageCount}
+            total={total}
           />
         </div>
       </section>

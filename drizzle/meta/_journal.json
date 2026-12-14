@@ -8,6 +8,27 @@
       "when": 1797252378954,
       "tag": "0000_blog_posts",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1797258865860,
+      "tag": "0001_blog_posts_created_idx",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1797258870699,
+      "tag": "0002_blog_posts_search",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1797259147768,
+      "tag": "0003_blog_posts_search_words",
+      "breakpoints": true
     }
   ]
 }

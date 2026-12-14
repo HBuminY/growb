@@ -21,7 +21,11 @@ import { Updated } from "@/components/updated";
 import { site } from "@/config/site";
 import { blogIndexPage, blogPostPath } from "@/content/blog";
 import { homeCrumb, pages } from "@/content/pages";
-import { getBlogPost, listBlogPostParams, listBlogPosts } from "@/lib/blog";
+import {
+  getBlogPost,
+  listBlogPostParams,
+  listRelatedBlogPosts,
+} from "@/lib/blog";
 import {
   contentExcerpt,
   contentParagraphs,
@@ -95,9 +99,9 @@ export default async function BlogPostPage({
   const { slug } = await params;
   if (slug === buildPlaceholderSlug) notFound();
 
-  const [post, allPosts] = await Promise.all([
+  const [post, otherPosts] = await Promise.all([
     getBlogPost(slug),
-    listBlogPosts(),
+    listRelatedBlogPosts(slug),
   ]);
   if (!post) notFound();
 
@@ -106,9 +110,6 @@ export default async function BlogPostPage({
   const excerpt = contentExcerpt(post.content);
   const paragraphs = contentParagraphs(post.content);
   const readMinutes = readingTimeMinutes(post.content);
-  const otherPosts = allPosts
-    .filter((item) => item.slug !== post.slug)
-    .slice(0, 3);
 
   const crumbs = [
     homeCrumb,

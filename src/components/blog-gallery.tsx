@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRightIcon,
@@ -15,40 +15,226 @@ import { GrowBHoneycombWatermark } from "@/components/growb-logo";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { blogPostPath } from "@/content/blog";
+import { blogIndexHref, blogPostPath } from "@/content/blog";
 import { pages } from "@/content/pages";
+import {
+  BLOG_LIST_API,
+  BLOG_PAGE_SIZE,
+  isBlogListResponse,
+  type BlogListPost,
+  type BlogListResponse,
+} from "@/lib/blog-list";
 import { formatUpdated } from "@/lib/dates";
 
-export type BlogGalleryPost = {
-  slug: string;
-  header: string;
-  title: string;
-  writer: string;
-  excerpt: string;
-  sourceCount: number;
-  published: string;
-};
+export type BlogGalleryPost = BlogListPost;
 
-function matches(post: BlogGalleryPost, query: string) {
-  const needle = query.trim().toLocaleLowerCase("tr-TR");
-  if (!needle) return true;
+const SEARCH_DEBOUNCE_MS = 300;
+
+function pageWindow(current: number, count: number): Array<number | "gap"> {
+  if (count <= 7) {
+    return Array.from({ length: count }, (_, index) => index + 1);
+  }
+
+  const pages = new Set<number>([
+    1,
+    count,
+    current,
+    current - 1,
+    current + 1,
+    current - 2,
+    current + 2,
+  ]);
+  const sorted = [...pages]
+    .filter((page) => page >= 1 && page <= count)
+    .sort((left, right) => left - right);
+  const items: Array<number | "gap"> = [];
+  sorted.forEach((page, index) => {
+    const previous = sorted[index - 1];
+    if (previous !== undefined && page - previous > 1) items.push("gap");
+    items.push(page);
+  });
+  return items;
+}
+
+function useBlogSearch(query: string) {
+  const [submitted, setSubmitted] = useState("");
+  const [searchPage, setSearchPage] = useState(1);
+  const [attempt, setAttempt] = useState(0);
+  const [result, setResult] = useState<BlogListResponse | null>(null);
+  const [pending, setPending] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const trimmed = query.trim();
+    const delay = trimmed.length > 0 ? SEARCH_DEBOUNCE_MS : 0;
+    const timeout = window.setTimeout(() => {
+      setSubmitted(trimmed);
+      setSearchPage(1);
+      setFailed(false);
+      setPending(trimmed.length > 0);
+    }, delay);
+    return () => window.clearTimeout(timeout);
+  }, [query]);
+
+  useEffect(() => {
+    if (!submitted) return;
+
+    const controller = new AbortController();
+    const params = new URLSearchParams({
+      page: String(searchPage),
+      filter: submitted,
+    });
+
+    fetch(`${BLOG_LIST_API}?${params}`, { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Blog search failed.");
+        const body: unknown = await response.json();
+        if (controller.signal.aborted) return;
+        if (!isBlogListResponse(body)) throw new Error("Blog search failed.");
+        setResult(body);
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setResult(null);
+        setFailed(true);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setPending(false);
+      });
+
+    return () => controller.abort();
+  }, [submitted, searchPage, attempt]);
+
+  return {
+    submitted,
+    searchPage,
+    setSearchPage: (next: number) => {
+      setFailed(false);
+      setPending(true);
+      setSearchPage(next);
+    },
+    retry: () => {
+      setFailed(false);
+      setPending(true);
+      setAttempt((value) => value + 1);
+    },
+    result,
+    pending,
+    failed,
+  };
+}
+
+function BlogPager({
+  page,
+  pageCount,
+  hrefFor,
+  onPage,
+}: {
+  page: number;
+  pageCount: number;
+  hrefFor?: (page: number) => string;
+  onPage?: (page: number) => void;
+}) {
+  if (pageCount <= 1) return null;
+
+  const itemClass =
+    "inline-flex h-10 min-w-10 items-center justify-center rounded-[4px] border border-border px-3 text-sm font-medium text-foreground transition-colors hover:border-leaf hover:text-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  const currentClass =
+    "inline-flex h-10 min-w-10 items-center justify-center rounded-[4px] border border-foreground bg-foreground px-3 text-sm font-medium text-background";
+  const idleClass =
+    "inline-flex h-10 items-center px-3 text-sm text-muted-foreground";
+
+  function control(target: number, label: string) {
+    const disabled = target < 1 || target > pageCount;
+    if (disabled) {
+      return (
+        <span className={idleClass} aria-disabled="true">
+          {label}
+        </span>
+      );
+    }
+    if (hrefFor) {
+      return (
+        <Link href={hrefFor(target)} className={itemClass}>
+          {label}
+        </Link>
+      );
+    }
+    return (
+      <button type="button" className={itemClass} onClick={() => onPage?.(target)}>
+        {label}
+      </button>
+    );
+  }
+
   return (
-    post.header.toLocaleLowerCase("tr-TR").includes(needle) ||
-    post.title.toLocaleLowerCase("tr-TR").includes(needle) ||
-    post.excerpt.toLocaleLowerCase("tr-TR").includes(needle) ||
-    post.writer.toLocaleLowerCase("tr-TR").includes(needle)
+    <nav
+      aria-label="Sayfa seçimi"
+      className="flex flex-col items-center gap-4 border-t border-border pt-8 sm:flex-row sm:justify-between"
+    >
+      {control(page - 1, "Önceki")}
+      <ol className="flex flex-wrap items-center justify-center gap-2">
+        {pageWindow(page, pageCount).map((item, index) =>
+          item === "gap" ? (
+            <li key={`gap-${index}`} aria-hidden="true" className="px-1 text-muted-foreground">
+              …
+            </li>
+          ) : (
+            <li key={item}>
+              {item === page ? (
+                <span className={currentClass} aria-current="page">
+                  {item}
+                </span>
+              ) : hrefFor ? (
+                <Link href={hrefFor(item)} className={itemClass}>
+                  {item}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  className={itemClass}
+                  onClick={() => onPage?.(item)}
+                >
+                  {item}
+                </button>
+              )}
+            </li>
+          ),
+        )}
+      </ol>
+      {control(page + 1, "Sonraki")}
+    </nav>
   );
 }
 
-export function BlogGallery({ posts }: { posts: readonly BlogGalleryPost[] }) {
+export function BlogGallery({
+  posts,
+  page,
+  pageCount,
+  total,
+}: {
+  posts: readonly BlogGalleryPost[];
+  page: number;
+  pageCount: number;
+  total: number;
+}) {
   const [query, setQuery] = useState("");
+  const search = useBlogSearch(query);
   const trimmedQuery = query.trim();
-  const isSearching = trimmedQuery.length > 0;
-  const visible = isSearching
-    ? posts.filter((post) => matches(post, trimmedQuery))
-    : posts;
+  const isSearching = search.submitted.length > 0;
+  const activeResult =
+    search.result && search.result.filter === search.submitted
+      ? search.result
+      : null;
+  const visible = isSearching ? (activeResult?.posts ?? []) : posts;
+  const visiblePage = isSearching ? (activeResult?.page ?? search.searchPage) : page;
+  const visiblePageCount = isSearching
+    ? (activeResult?.pageCount ?? 0)
+    : pageCount;
+  const visibleTotal = isSearching ? (activeResult?.total ?? 0) : total;
+  const pageSize = activeResult?.pageSize ?? BLOG_PAGE_SIZE;
 
-  if (posts.length === 0) {
+  if (total === 0) {
     return (
       <div className="relative flex flex-col gap-6 overflow-hidden rounded-[6px] border border-border border-t-2 border-t-clay bg-paper p-8 sm:p-10">
         <GrowBHoneycombWatermark className="absolute -right-10 -bottom-12 h-44 w-auto opacity-[0.09]" />
@@ -74,8 +260,9 @@ export function BlogGallery({ posts }: { posts: readonly BlogGalleryPost[] }) {
     );
   }
 
-  const featured = !isSearching ? visible[0] : undefined;
+  const featured = !isSearching && page === 1 ? visible[0] : undefined;
   const gridPosts = featured ? visible.slice(1) : visible;
+  const numberOffset = (visiblePage - 1) * pageSize;
 
   return (
     <div className="flex flex-col gap-10">
@@ -103,7 +290,7 @@ export function BlogGallery({ posts }: { posts: readonly BlogGalleryPost[] }) {
                   onChange={(event) => setQuery(event.target.value)}
                   className="h-11 pr-10 pl-9"
                 />
-                {isSearching ? (
+                {trimmedQuery.length > 0 ? (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
@@ -122,32 +309,71 @@ export function BlogGallery({ posts }: { posts: readonly BlogGalleryPost[] }) {
           aria-live="polite"
           className="text-sm text-muted-foreground tabular-nums"
         >
-          {isSearching
-            ? `${visible.length} sonuç bulundu (toplam ${posts.length} yazı)`
-            : `Toplam ${posts.length} yazı`}
+          {isSearching && search.pending
+            ? "Aranıyor…"
+            : isSearching
+              ? `${visibleTotal} sonuç bulundu`
+              : `Toplam ${total} yazı`}
         </p>
       </div>
 
-      {visible.length === 0 ? (
+      {isSearching && search.pending && !activeResult ? (
+        <p aria-live="polite" className="text-sm text-muted-foreground">
+          Aranıyor…
+        </p>
+      ) : isSearching && search.failed ? (
         <div
           aria-live="polite"
           className="flex flex-col items-start gap-4 rounded-[6px] border border-border bg-paper p-7 sm:p-8"
         >
           <p className="font-heading text-lg font-semibold text-foreground">
-            “{trimmedQuery}” için eşleşen yazı bulunamadı.
+            Arama şu an yapılamıyor.
           </p>
           <p className="text-sm text-muted-foreground">
-            Farklı bir kelime deneyebilir veya tüm yazıları tekrar
-            görüntüleyebilirsiniz.
+            Biraz sonra yeniden deneyebilirsiniz.
           </p>
           <Button
             type="button"
             variant="outline"
             size="default"
-            onClick={() => setQuery("")}
+            onClick={search.retry}
           >
-            Tüm yazıları göster
+            Yeniden dene
           </Button>
+        </div>
+      ) : visible.length === 0 ? (
+        <div
+          aria-live="polite"
+          className="flex flex-col items-start gap-4 rounded-[6px] border border-border bg-paper p-7 sm:p-8"
+        >
+          {isSearching ? (
+            <>
+              <p className="font-heading text-lg font-semibold text-foreground">
+                “{search.submitted}” için eşleşen yazı bulunamadı.
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Farklı bir kelime deneyebilir veya tüm yazıları tekrar
+                görüntüleyebilirsiniz.
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                size="default"
+                onClick={() => setQuery("")}
+              >
+                Tüm yazıları göster
+              </Button>
+            </>
+          ) : (
+            <>
+              <p className="font-heading text-lg font-semibold text-foreground">
+                Bu sayfada yazı yok.
+              </p>
+              <ButtonLink href={blogIndexHref(1)} variant="outline" size="default">
+                İlk sayfaya dön
+              </ButtonLink>
+            </>
+          )}
         </div>
       ) : (
         <div className="flex flex-col gap-8">
@@ -220,7 +446,7 @@ export function BlogGallery({ posts }: { posts: readonly BlogGalleryPost[] }) {
             <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {gridPosts.map((post, index) => {
                 const displayNumber = String(
-                  featured ? index + 2 : index + 1,
+                  numberOffset + (featured ? index + 2 : index + 1),
                 ).padStart(2, "0");
 
                 return (
@@ -283,6 +509,15 @@ export function BlogGallery({ posts }: { posts: readonly BlogGalleryPost[] }) {
               })}
             </ul>
           ) : null}
+          {isSearching ? (
+            <BlogPager
+              page={search.searchPage}
+              pageCount={visiblePageCount}
+              onPage={search.setSearchPage}
+            />
+          ) : (
+            <BlogPager page={page} pageCount={pageCount} hrefFor={blogIndexHref} />
+          )}
         </div>
       )}
     </div>

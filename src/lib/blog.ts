@@ -1,7 +1,7 @@
 import "server-only";
 
 import { cacheLife, cacheTag, revalidatePath, revalidateTag } from "next/cache";
-import { asc, desc, eq, sql } from "drizzle-orm";
+import { asc, desc, eq, ne, sql, type SQL } from "drizzle-orm";
 import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 import { cache } from "react";
@@ -11,6 +11,12 @@ import { getDb } from "@/db/client";
 import { mysqlConfigured } from "@/db/hostinger";
 import { blogPostSources, blogPosts } from "@/db/schema";
 import { contentExcerpt, type BlogPostInput } from "@/lib/blog-post";
+import {
+  BLOG_FILTER_MAX,
+  BLOG_PAGE_SIZE,
+  type BlogListResponse,
+} from "@/lib/blog-list";
+import { toIsoDate } from "@/lib/dates";
 
 export type BlogPostSummary = {
   slug: string;
@@ -38,46 +44,155 @@ export type BlogPostRecord = {
   sources: BlogPostSourceRecord[];
 };
 
+export type BlogCatalogEntry = {
+  slug: string;
+  createdAt: Date;
+};
+
+export type BlogListPage = {
+  posts: BlogPostSummary[];
+  page: number;
+  pageSize: number;
+  total: number;
+  pageCount: number;
+  filter: string;
+  /** Newest post in the catalog. Present on an unfiltered page. */
+  latest: Date | null;
+};
+
 const blogCacheTag = "blog";
 
-const readPosts = cache(async (): Promise<BlogPostSummary[]> => {
-  const db = getDb();
-  const [rows, sourceCounts] = await Promise.all([
-    db
-      .select({
-        id: blogPosts.id,
-        slug: blogPosts.slug,
-        header: blogPosts.header,
-        title: blogPosts.title,
-        writer: blogPosts.writer,
-        content: blogPosts.content,
-        createdAt: blogPosts.createdAt,
-      })
-      .from(blogPosts)
-      .orderBy(desc(blogPosts.createdAt), desc(blogPosts.id)),
-    db
-      .select({
-        blogPostId: blogPostSources.blogPostId,
-        count: sql<number>`count(*)`,
-      })
-      .from(blogPostSources)
-      .groupBy(blogPostSources.blogPostId),
-  ]);
+function summaryColumns() {
+  return {
+    slug: blogPosts.slug,
+    header: blogPosts.header,
+    title: blogPosts.title,
+    writer: blogPosts.writer,
+    excerpt: sql<string>`substring(${blogPosts.content}, 1, 240)`,
+    sourceCount: sql<number>`(
+      select count(*) from blog_post_sources as post_sources
+      where post_sources.blog_post_id = blog_posts.id
+    )`.mapWith(Number),
+    createdAt: blogPosts.createdAt,
+  };
+}
 
-  const countByPost = new Map(
-    sourceCounts.map((item) => [item.blogPostId, Number(item.count)]),
-  );
-
-  return rows.map((row) => ({
+function toSummary(row: {
+  slug: string;
+  header: string;
+  title: string;
+  writer: string;
+  excerpt: string | null;
+  sourceCount: number | string;
+  createdAt: Date;
+}): BlogPostSummary {
+  return {
     slug: row.slug,
     header: row.header,
     title: row.title,
     writer: row.writer,
-    excerpt: contentExcerpt(row.content, 175),
-    sourceCount: countByPost.get(row.id) ?? 0,
+    excerpt: contentExcerpt(row.excerpt ?? "", 175),
+    sourceCount: Number(row.sourceCount),
     createdAt: row.createdAt,
-  }));
-});
+  };
+}
+
+function asDate(value: unknown): Date | null {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return value;
+  if (typeof value === "string" || typeof value === "number") {
+    const date = new Date(value);
+    if (!Number.isNaN(date.getTime())) return date;
+  }
+  return null;
+}
+
+/** Boolean-mode operators. A hyphen becomes a space so it is not a NOT term. */
+function searchTokens(filter: string): string[] {
+  return filter
+    .replace(/[+\-<>()~*"@\\]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .split(" ")
+    .filter((token) => [...token].length >= 3);
+}
+
+function likeContains(filter: string): string {
+  return `%${filter.replace(/[\\%_]/g, (char) => `\\${char}`)}%`;
+}
+
+/**
+ * Words of 3 or more characters use the FULLTEXT index as a prefix match.
+ * Shorter text cannot use that index (`innodb_ft_min_token_size`), so it
+ * scans with a Turkish case-insensitive LIKE.
+ */
+function blogSearchCondition(filter: string): SQL | undefined {
+  if (!filter) return undefined;
+  const tokens = searchTokens(filter);
+  if (tokens.length === 0) {
+    const pattern = likeContains(filter);
+    return sql`(
+      ${blogPosts.header} collate utf8mb4_turkish_ci like ${pattern}
+      or ${blogPosts.title} collate utf8mb4_turkish_ci like ${pattern}
+      or ${blogPosts.writer} collate utf8mb4_turkish_ci like ${pattern}
+      or ${blogPosts.content} collate utf8mb4_turkish_ci like ${pattern}
+    )`;
+  }
+
+  const against = tokens.map((token) => `+${token}*`).join(" ");
+  return sql`match(${blogPosts.header}, ${blogPosts.title}, ${blogPosts.writer}, ${blogPosts.content}) against (${against} in boolean mode)`;
+}
+
+function emptyBlogList(page: number, filter: string): BlogListPage {
+  return {
+    posts: [],
+    page,
+    pageSize: BLOG_PAGE_SIZE,
+    total: 0,
+    pageCount: 0,
+    filter,
+    latest: null,
+  };
+}
+
+async function readBlogPage(page: number, filter: string): Promise<BlogListPage> {
+  const db = getDb();
+  const condition = blogSearchCondition(filter);
+  const offset = (page - 1) * BLOG_PAGE_SIZE;
+
+  const rowsQuery = db.select(summaryColumns()).from(blogPosts);
+  const filteredRows = condition ? rowsQuery.where(condition) : rowsQuery;
+  const countQuery = db
+    .select({ total: sql<number>`count(*)`.mapWith(Number) })
+    .from(blogPosts);
+  const filteredCount = condition ? countQuery.where(condition) : countQuery;
+  const latestQuery = filter
+    ? Promise.resolve([{ latest: null }])
+    : db
+        .select({
+          latest: sql<Date | null>`max(${blogPosts.createdAt})`,
+        })
+        .from(blogPosts);
+
+  const [rows, counts, latestRows] = await Promise.all([
+    filteredRows
+      .orderBy(desc(blogPosts.createdAt), desc(blogPosts.id))
+      .limit(BLOG_PAGE_SIZE)
+      .offset(offset),
+    filteredCount,
+    latestQuery,
+  ]);
+
+  const total = Number(counts[0]?.total ?? 0);
+  return {
+    posts: rows.map((row) => toSummary(row)),
+    page,
+    pageSize: BLOG_PAGE_SIZE,
+    total,
+    pageCount: total === 0 ? 0 : Math.ceil(total / BLOG_PAGE_SIZE),
+    filter,
+    latest: asDate(latestRows[0]?.latest),
+  };
+}
 
 const readPost = cache(async (slug: string): Promise<BlogPostRecord | null> => {
   const db = getDb();
@@ -118,12 +233,39 @@ const readPost = cache(async (slug: string): Promise<BlogPostRecord | null> => {
   };
 });
 
-async function loadPosts(): Promise<BlogPostSummary[]> {
+async function loadCatalog(): Promise<BlogCatalogEntry[]> {
   "use cache";
   cacheLife("days");
   cacheTag(blogCacheTag);
   if (!mysqlConfigured()) return [];
-  return readPosts();
+  const db = getDb();
+  return db
+    .select({ slug: blogPosts.slug, createdAt: blogPosts.createdAt })
+    .from(blogPosts)
+    .orderBy(desc(blogPosts.createdAt), desc(blogPosts.id));
+}
+
+async function loadBlogPage(page: number): Promise<BlogListPage> {
+  "use cache";
+  cacheLife("days");
+  cacheTag(blogCacheTag);
+  if (!mysqlConfigured()) return emptyBlogList(page, "");
+  return readBlogPage(page, "");
+}
+
+async function loadRelated(slug: string): Promise<BlogPostSummary[]> {
+  "use cache";
+  cacheLife("days");
+  cacheTag(blogCacheTag);
+  if (!mysqlConfigured()) return [];
+  const db = getDb();
+  const rows = await db
+    .select(summaryColumns())
+    .from(blogPosts)
+    .where(ne(blogPosts.slug, slug))
+    .orderBy(desc(blogPosts.createdAt), desc(blogPosts.id))
+    .limit(3);
+  return rows.map((row) => toSummary(row));
 }
 
 async function loadPost(slug: string): Promise<BlogPostRecord | null> {
@@ -141,32 +283,73 @@ async function unavailable<T>(empty: T): Promise<T> {
 }
 
 /** Slugs known at build time. A failed read leaves the route to render on request. */
-export async function listBlogPostParams(): Promise<BlogPostSummary[]> {
+export async function listBlogPostParams(): Promise<BlogCatalogEntry[]> {
   try {
-    return await loadPosts();
+    return await loadCatalog();
   } catch (error) {
     unstable_rethrow(error);
     return [];
   }
 }
 
-export async function listBlogPosts(): Promise<BlogPostSummary[]> {
+/** Omits blog URLs when MySQL is unset or the cached read fails. */
+export async function listBlogPostsForSitemap(): Promise<BlogCatalogEntry[]> {
   try {
-    return await loadPosts();
+    return await loadCatalog();
   } catch (error) {
     unstable_rethrow(error);
     return unavailable([]);
   }
 }
 
-/** Omits blog URLs when MySQL is unset or the cached read fails. */
-export async function listBlogPostsForSitemap(): Promise<BlogPostSummary[]> {
+/** Three newer posts for the article footer. Does not load every body. */
+export async function listRelatedBlogPosts(
+  slug: string,
+): Promise<BlogPostSummary[]> {
   try {
-    return await loadPosts();
+    return await loadRelated(slug);
   } catch (error) {
     unstable_rethrow(error);
     return unavailable([]);
   }
+}
+
+/**
+ * Unfiltered pages are cached. A filter always reads MySQL.
+ * `null` means the database could not be read.
+ */
+export async function queryBlogPosts(input: {
+  page: number;
+  filter: string;
+}): Promise<BlogListPage | null> {
+  const filter = input.filter.trim().slice(0, BLOG_FILTER_MAX);
+  try {
+    if (!filter) return await loadBlogPage(input.page);
+    if (!mysqlConfigured()) return null;
+    return await readBlogPage(input.page, filter);
+  } catch (error) {
+    unstable_rethrow(error);
+    return unavailable(null);
+  }
+}
+
+export function serializeBlogList(list: BlogListPage): BlogListResponse {
+  return {
+    posts: list.posts.map((post) => ({
+      slug: post.slug,
+      header: post.header,
+      title: post.title,
+      writer: post.writer,
+      excerpt: post.excerpt,
+      sourceCount: post.sourceCount,
+      published: toIsoDate(post.createdAt),
+    })),
+    page: list.page,
+    pageSize: list.pageSize,
+    total: list.total,
+    pageCount: list.pageCount,
+    filter: list.filter,
+  };
 }
 
 export async function getBlogPost(slug: string): Promise<BlogPostRecord | null> {

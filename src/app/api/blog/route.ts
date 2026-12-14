@@ -1,9 +1,10 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 
-import { createBlogPost } from "@/lib/blog";
+import { createBlogPost, queryBlogPosts, serializeBlogList } from "@/lib/blog";
 import { parseBlogPost } from "@/lib/blog-post";
+import { parseBlogListFilter, parseBlogListPage } from "@/lib/blog-list";
 
 function ingestAuthorized(header: string | null): boolean {
   const expected = process.env.BLOG_INGEST_KEY?.trim() ?? "";
@@ -12,6 +13,32 @@ function ingestAuthorized(header: string | null): boolean {
   const expectedHash = createHash("sha256").update(expected).digest();
   const providedHash = createHash("sha256").update(header.trim()).digest();
   return timingSafeEqual(expectedHash, providedHash);
+}
+
+/** Public page of posts. `filter` searches MySQL; an empty filter lists the page. */
+export async function GET(request: Request) {
+  await connection();
+  const url = new URL(request.url);
+  const page = parseBlogListPage(url.searchParams.get("page"));
+  if (page == null) {
+    return NextResponse.json(
+      { error: "page must be a positive integer." },
+      { status: 400 },
+    );
+  }
+
+  const filter = parseBlogListFilter(url.searchParams.get("filter"));
+  const list = await queryBlogPosts({ page, filter });
+  if (!list) {
+    return NextResponse.json(
+      { error: "Blog posts are unavailable." },
+      { status: 503 },
+    );
+  }
+
+  return NextResponse.json(serializeBlogList(list), {
+    headers: { "Cache-Control": "no-store" },
+  });
 }
 
 export async function POST(request: Request) {
