@@ -17,10 +17,10 @@ export const pages = {
   home: {
     path: "/",
     title: "GrowB | Dijital Büyüme Ajansı",
-    heading: "İşinizi büyütecek gerçek çözüm sunan dijital ajansınız.",
+    heading: "Yılların tecrübesiyle dijital dünyada İşinizi Büyütüyoruz",
     description:
-      "Web sitenizi, Google ve Instagram reklamlarınızı ve harita kaydınızı tek elden yürütürüz. Açık kapsam, ölçülebilir iş.",
-    updated: "2026-12-13",
+      "Web sitenizin, Google ve Instagram reklamlarınızın ve harita kaydınızın en üst sıralarda rekabet etmesini istiyorsanız hemen görüşelim. Şeffaf ve ölçülebilir süreçlerle her zaman yanınızdayız.",
+    updated: "2026-12-14",
   },
   about: {
     path: "/hakkimizda",

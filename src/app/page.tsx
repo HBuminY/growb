@@ -10,6 +10,7 @@ import heroPoster from "@/assets/hero-poster.png";
 import { ButtonLink } from "@/components/button-link";
 import { GrowBHoneycombWatermark } from "@/components/growb-logo";
 import { HeroVideoTrigger } from "@/components/hero-video";
+import { MobileReferencesMarquee } from "@/components/references-marquee";
 import {
   Accordion,
   AccordionContent,
@@ -174,28 +175,34 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="relative z-10 mx-auto grid w-full max-w-[92rem] gap-10 px-6 pt-14 pb-0 sm:px-10 lg:grid-cols-[minmax(0,30rem)_1fr_auto] lg:items-center lg:gap-8 lg:px-14 lg:py-16">
+        <div className="relative z-10 mx-auto grid w-full max-w-[92rem] gap-[clamp(1.75rem,3vw,2.5rem)] px-[clamp(1rem,4vw,3.5rem)] pt-[clamp(2.5rem,5vw,4rem)] pb-0 lg:grid-cols-[minmax(0,38%)_1fr_auto] lg:items-center lg:gap-8 lg:py-[clamp(3rem,4.5vw,4.5rem)]">
           {/* Left of the subject: heading, description, CTAs, phone */}
-          <div className="flex flex-col items-start gap-6 text-left sm:gap-7">
-            <h1 className="max-w-[30rem] font-heading text-4xl leading-[1.04] font-bold tracking-[-0.03em] text-balance text-foreground sm:text-5xl xl:text-[3.5rem]">
-              İşinizi büyütecek{" "}
-              <span className="type-serif-accent block font-normal">
-                gerçek çözüm sunan dijital ajansınız.
+          <div className="flex flex-col items-start gap-[clamp(1.25rem,2.4vw,1.75rem)] text-left">
+            <h1 className="max-w-[32rem] font-heading text-[clamp(2.55rem,calc(3.45rem-0.9vw),3.2rem)] leading-[1.04] font-bold tracking-[-0.03em] text-balance text-foreground">
+              Yılların tecrübesiyle dijital dünyada{" "}
+              <span className="type-serif-accent mt-[clamp(0.45rem,0.9vw,0.75rem)] block font-normal">
+                İşinizi Büyütüyoruz
               </span>
             </h1>
-            <p className="max-w-[22rem] text-left text-lg leading-relaxed font-medium text-foreground sm:max-w-[23rem] sm:text-xl sm:leading-[1.6]">
-              {page.description}
+            <p className="max-w-[28rem] text-left text-[clamp(1.0625rem,calc(1.38rem-0.38vw),1.28rem)] leading-[1.58] font-medium text-foreground">
+              Web sitenizin, Google ve Instagram reklamlarınızın ve harita
+              kaydınızın en üst sıralarda rekabet etmesini istiyorsanız hemen
+              görüşelim. Şeffaf ve ölçülebilir süreçlerle{" "}
+              <span className="underline decoration-clay decoration-[3px] underline-offset-4">
+                her zaman
+              </span>{" "}
+              yanınızdayız.
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+            <div className="flex flex-wrap items-center gap-[clamp(0.75rem,1.5vw,1rem)] pt-1">
               <ButtonLink
                 href={pages.contact.path}
                 size="xl"
-                className="h-16 gap-3 px-8 text-lg font-bold sm:h-[4.5rem] sm:px-10 sm:text-xl"
+                className="h-[clamp(3.75rem,calc(4.65rem-0.75vw),4.45rem)] gap-3 px-[clamp(1.5rem,3vw,2.5rem)] text-[clamp(1.0625rem,calc(1.34rem-0.3vw),1.25rem)] font-bold"
               >
                 <span>Görüşme isteyin</span>
                 <ArrowRightIcon
                   data-icon="inline-end"
-                  className="size-5 sm:size-6"
+                  className="size-[clamp(1.2rem,1.6vw,1.5rem)]"
                   aria-hidden="true"
                 />
               </ButtonLink>
@@ -203,17 +210,17 @@ export default function HomePage() {
                 href={pages.prices.path}
                 variant="outline"
                 size="lg"
-                className="bg-background/90 backdrop-blur-xs sm:h-12 sm:px-6 sm:text-base"
+                className="h-[clamp(2.75rem,calc(3.35rem-0.5vw),3.2rem)] bg-background/90 px-[clamp(1.1rem,2vw,1.5rem)] text-[clamp(0.95rem,calc(1.14rem-0.2vw),1.08rem)] backdrop-blur-xs"
               >
                 Paket ve fiyatlar
               </ButtonLink>
             </div>
             <a
               href={`tel:${site.phoneTel}`}
-              className="group inline-flex w-fit items-center gap-3 pt-1 font-heading text-2xl font-bold tracking-[-0.02em] text-foreground transition-colors hover:text-leaf focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:text-3xl"
+              className="group inline-flex w-fit items-center gap-3 pt-1 font-heading text-[clamp(1.5rem,calc(2.08rem-0.55vw),1.92rem)] font-bold tracking-[-0.02em] text-foreground transition-colors hover:text-leaf focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               <PhoneIcon
-                className="size-6 shrink-0 text-leaf transition-transform group-hover:scale-105 sm:size-7"
+                className="size-[clamp(1.35rem,calc(1.85rem-0.4vw),1.7rem)] shrink-0 text-leaf transition-transform group-hover:scale-105"
                 aria-hidden="true"
               />
               <span className="tabular-nums underline decoration-onyx/25 underline-offset-6 transition-colors group-hover:decoration-leaf">
@@ -225,75 +232,37 @@ export default function HomePage() {
           {/* Center spacer on desktop */}
           <div className="hidden lg:block" aria-hidden="true" />
 
-          {/* Right of the subject on desktop: "Tanıtım filmimiz" full-screen unmuted video trigger */}
+          {/* Right of the subject on desktop: full-screen unmuted video trigger */}
           <div className="hidden flex-col items-end justify-self-end lg:flex">
             <HeroVideoTrigger
               mp4Src="/media/hero-showreel.mp4"
               posterSrc="/media/hero-poster.webp"
               label="GrowB tanıtım videosu: İşiniz için arı gibi çalışırız"
-              buttonLabel="Tanıtım filmimiz"
+              buttonLabel="Tıkla ve Etkimizi Gör"
             />
           </div>
 
-          {/* Mobile portrait grounded to the bottom edge with overlaid video trigger below crossed arms */}
-          <div className="relative mx-auto flex w-full max-w-[24rem] items-end justify-center lg:hidden">
-            <Image
-              src={heroPoster}
-              alt=""
-              aria-hidden="true"
-              quality={90}
-              sizes="85vw"
-              className="pointer-events-none h-auto w-full object-contain object-bottom select-none [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
-            />
-            <div className="absolute inset-x-0 bottom-[14%] z-10 flex justify-center">
+          {/* Mobile portrait with near edge-to-edge video trigger slightly overlapping its bottom edge */}
+          <div className="flex w-full flex-col items-center pb-[clamp(2rem,6vw,3rem)] lg:hidden">
+            <div className="mx-auto w-[82vw] max-w-[26rem]">
+              <Image
+                src={heroPoster}
+                alt=""
+                aria-hidden="true"
+                quality={90}
+                sizes="85vw"
+                className="pointer-events-none h-auto w-full object-contain object-bottom select-none [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+              />
+            </div>
+            <div className="relative z-10 -mt-[clamp(1.5rem,6vw,3rem)] w-[94vw] max-w-[34rem]">
               <HeroVideoTrigger
                 mp4Src="/media/hero-showreel.mp4"
                 posterSrc="/media/hero-poster.webp"
                 label="GrowB tanıtım videosu: İşiniz için arı gibi çalışırız"
-                buttonLabel="Tanıtım filmimiz"
+                buttonLabel="Tıkla ve Etkimizi Gör"
+                fullWidth
               />
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Highlights strip (Crisp White) */}
-      <section className="border-t border-border bg-background py-12 sm:py-16">
-        <div className="mx-auto w-full max-w-6xl px-6 sm:px-10">
-          <div className="relative flex flex-col gap-6 overflow-hidden rounded-[6px] border border-border border-t-2 border-t-clay bg-paper p-7 sm:p-9">
-            <GrowBHoneycombWatermark className="absolute -right-24 -bottom-28 h-[27rem] w-auto opacity-[0.11] sm:-right-20 sm:-bottom-32" />
-            <div className="relative">
-              <h2 className="font-heading text-xl font-semibold text-foreground sm:text-2xl">
-                Her şey şeffaf, her şey hızlı
-              </h2>
-            </div>
-            <dl className="relative grid gap-6 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
-              {highlights.map((item) => (
-                <div key={item.label} className="flex flex-col gap-1.5">
-                  <dt className="text-sm font-medium text-muted-foreground">
-                    {item.label}
-                  </dt>
-                  <dd className="font-heading text-base font-semibold text-foreground tabular-nums sm:text-lg">
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-              <div className="flex flex-col gap-2">
-                <dt className="text-sm font-medium text-muted-foreground">
-                  Arayın veya yazın
-                </dt>
-                <dd>
-                  <ButtonLink
-                    href={whatsappUrl}
-                    size="default"
-                    className="h-11 gap-2 px-4 text-base font-semibold"
-                  >
-                    <WhatsAppIcon className="size-5 text-onyx" />
-                    <span className="tabular-nums">{site.phoneDisplay}</span>
-                  </ButtonLink>
-                </dd>
-              </div>
-            </dl>
           </div>
         </div>
       </section>
@@ -313,7 +282,11 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="relative mt-10 flex flex-col gap-5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+        {/* Mobile: single draggable & slowly auto-scrolling square card row */}
+        <MobileReferencesMarquee items={clientReferences} />
+
+        {/* Desktop/Tablet: 2-row CSS marquee */}
+        <div className="relative mt-10 hidden flex-col gap-5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] md:flex">
           {[
             {
               id: "row-1",
@@ -375,6 +348,47 @@ export default function HomePage() {
               ))}
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Highlights strip (Crisp White) */}
+      <section className="bg-background py-12 sm:py-16">
+        <div className="mx-auto w-full max-w-6xl px-6 sm:px-10">
+          <div className="relative flex flex-col gap-6 overflow-hidden rounded-[6px] border border-border border-t-2 border-t-clay bg-paper p-7 sm:p-9">
+            <GrowBHoneycombWatermark className="absolute -right-24 -bottom-28 h-[27rem] w-auto opacity-[0.11] sm:-right-20 sm:-bottom-32" />
+            <div className="relative">
+              <h2 className="font-heading text-xl font-semibold text-foreground sm:text-2xl">
+                Her şey şeffaf, her şey hızlı
+              </h2>
+            </div>
+            <dl className="relative grid gap-6 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
+              {highlights.map((item) => (
+                <div key={item.label} className="flex flex-col gap-1.5">
+                  <dt className="text-sm font-medium text-muted-foreground">
+                    {item.label}
+                  </dt>
+                  <dd className="font-heading text-base font-semibold text-foreground tabular-nums sm:text-lg">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+              <div className="flex flex-col gap-2">
+                <dt className="text-sm font-medium text-muted-foreground">
+                  Arayın veya yazın
+                </dt>
+                <dd>
+                  <ButtonLink
+                    href={whatsappUrl}
+                    size="default"
+                    className="h-11 gap-2 px-4 text-base font-semibold"
+                  >
+                    <WhatsAppIcon className="size-5 text-onyx" />
+                    <span className="tabular-nums">{site.phoneDisplay}</span>
+                  </ButtonLink>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
 
@@ -532,7 +546,7 @@ export default function HomePage() {
           </div>
 
           <div className="rounded-[6px] border border-border border-t-2 border-t-clay bg-paper px-6 py-2">
-            <Accordion defaultValue={["q-0"]}>
+            <Accordion multiple={false} defaultValue={["q-0"]}>
               {questions.map((item, index) => (
                 <AccordionItem key={item.q} value={`q-${index}`}>
                   <AccordionTrigger>{item.q}</AccordionTrigger>
@@ -563,25 +577,25 @@ export default function HomePage() {
           <div className="flex flex-col divide-y divide-border border-y border-border">
             <Link
               href={pages.contact.path}
-              className="group flex items-center justify-between gap-4 py-6 transition-colors hover:text-leaf focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              className="mobile-smooth-transition group flex items-center justify-between gap-4 py-6 transition-colors hover:text-leaf focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring max-md:transition-[transform,color] max-md:duration-300 max-md:ease-out max-md:active:translate-x-1"
             >
-              <span className="font-heading text-xl font-medium text-foreground transition-colors group-hover:text-leaf sm:text-3xl">
+              <span className="mobile-smooth-transition font-heading text-xl font-medium text-foreground transition-colors group-hover:text-leaf sm:text-3xl max-md:duration-300">
                 Ön görüşme isteyin
               </span>
               <ArrowRightIcon
-                className="size-6 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-leaf"
+                className="mobile-smooth-transition size-6 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-leaf max-md:duration-300 max-md:group-active:translate-x-1.5"
                 aria-hidden="true"
               />
             </Link>
             <Link
               href={pages.prices.path}
-              className="group flex items-center justify-between gap-4 py-6 transition-colors hover:text-leaf focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              className="mobile-smooth-transition group flex items-center justify-between gap-4 py-6 transition-colors hover:text-leaf focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring max-md:transition-[transform,color] max-md:duration-300 max-md:ease-out max-md:active:translate-x-1"
             >
-              <span className="font-heading text-xl font-medium text-foreground transition-colors group-hover:text-leaf sm:text-3xl">
+              <span className="mobile-smooth-transition font-heading text-xl font-medium text-foreground transition-colors group-hover:text-leaf sm:text-3xl max-md:duration-300">
                 Paket ve fiyatları inceleyin
               </span>
               <ArrowRightIcon
-                className="size-6 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-leaf"
+                className="mobile-smooth-transition size-6 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-leaf max-md:duration-300 max-md:group-active:translate-x-1.5"
                 aria-hidden="true"
               />
             </Link>
@@ -589,13 +603,13 @@ export default function HomePage() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-4 py-6 transition-colors hover:text-leaf focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              className="mobile-smooth-transition group flex items-center justify-between gap-4 py-6 transition-colors hover:text-leaf focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring max-md:transition-[transform,color] max-md:duration-300 max-md:ease-out max-md:active:translate-x-1"
             >
-              <span className="font-heading text-xl font-medium text-foreground transition-colors group-hover:text-leaf sm:text-3xl">
+              <span className="mobile-smooth-transition font-heading text-xl font-medium text-foreground transition-colors group-hover:text-leaf sm:text-3xl max-md:duration-300">
                 WhatsApp’tan doğrudan yazın
               </span>
               <ArrowUpRightIcon
-                className="size-6 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-leaf"
+                className="mobile-smooth-transition size-6 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-leaf max-md:duration-300 max-md:group-active:translate-x-1 max-md:group-active:-translate-y-1"
                 aria-hidden="true"
               />
             </a>
