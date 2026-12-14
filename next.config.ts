@@ -13,6 +13,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // mysql2 uses Node sockets. firebase-admin is already on Next's external list.
+  serverExternalPackages: ["mysql2"],
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
