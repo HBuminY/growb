@@ -13,6 +13,7 @@ import {
 
 import { ButtonLink } from "@/components/button-link";
 import { site } from "@/config/site";
+import { blogIndexPage } from "@/content/blog";
 import { headerNav, pages } from "@/content/pages";
 import { getServicesByCategory, serviceCategories } from "@/content/services";
 import { cn } from "@/lib/utils";
@@ -170,6 +171,26 @@ export function MobileNav() {
                   </Link>
                 );
               })}
+
+            <Link
+              href={blogIndexPage.path}
+              onClick={() => setOpen(false)}
+              aria-current={
+                pathname === blogIndexPage.path ||
+                pathname.startsWith(`${blogIndexPage.path}/`)
+                  ? "page"
+                  : undefined
+              }
+              className={cn(
+                "flex min-h-12 items-center rounded-[4px] px-3 py-2.5 text-base font-semibold transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                pathname === blogIndexPage.path ||
+                  pathname.startsWith(`${blogIndexPage.path}/`)
+                  ? "bg-paper text-foreground underline decoration-leaf decoration-2 underline-offset-[6px]"
+                  : "text-foreground/90",
+              )}
+            >
+              {blogIndexPage.heading}
+            </Link>
 
             <div className="mt-3 flex flex-col gap-3 border-t border-border pt-4">
               <ButtonLink

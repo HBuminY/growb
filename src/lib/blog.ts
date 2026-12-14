@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cacheLife, cacheTag, revalidatePath, revalidateTag } from "next/cache";
 import { asc, desc, eq } from "drizzle-orm";
 import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
@@ -32,6 +33,8 @@ export type BlogPostRecord = {
   createdAt: Date;
   sources: BlogPostSourceRecord[];
 };
+
+const blogCacheTag = "blog";
 
 const readPosts = cache(async (): Promise<BlogPostSummary[]> => {
   return getDb()
@@ -83,9 +86,32 @@ const readPost = cache(async (slug: string): Promise<BlogPostRecord | null> => {
   };
 });
 
-async function readPostsOrEmpty(): Promise<BlogPostSummary[]> {
+async function loadPosts(): Promise<BlogPostSummary[]> {
+  "use cache";
+  cacheLife("days");
+  cacheTag(blogCacheTag);
+  if (!mysqlConfigured()) return [];
+  return readPosts();
+}
+
+async function loadPost(slug: string): Promise<BlogPostRecord | null> {
+  "use cache";
+  cacheLife("days");
+  cacheTag(blogCacheTag);
+  if (!mysqlConfigured()) return null;
+  return readPost(slug);
+}
+
+/** Keeps the route request-time after a failed read, without a second query. */
+async function unavailable<T>(empty: T): Promise<T> {
+  await connection();
+  return empty;
+}
+
+/** Slugs known at build time. A failed read leaves the route to render on request. */
+export async function listBlogPostParams(): Promise<BlogPostSummary[]> {
   try {
-    return await readPosts();
+    return await loadPosts();
   } catch (error) {
     unstable_rethrow(error);
     return [];
@@ -93,24 +119,38 @@ async function readPostsOrEmpty(): Promise<BlogPostSummary[]> {
 }
 
 export async function listBlogPosts(): Promise<BlogPostSummary[]> {
-  await connection();
-  return readPostsOrEmpty();
+  try {
+    return await loadPosts();
+  } catch (error) {
+    unstable_rethrow(error);
+    return unavailable([]);
+  }
 }
 
-/** Omits blog URLs when MySQL is unset or cannot be reached. */
+/** Omits blog URLs when MySQL is unset or the cached read fails. */
 export async function listBlogPostsForSitemap(): Promise<BlogPostSummary[]> {
-  if (!mysqlConfigured()) return [];
-  return readPostsOrEmpty();
+  try {
+    return await loadPosts();
+  } catch (error) {
+    unstable_rethrow(error);
+    return unavailable([]);
+  }
 }
 
 export async function getBlogPost(slug: string): Promise<BlogPostRecord | null> {
-  await connection();
   try {
-    return await readPost(slug);
+    return await loadPost(slug);
   } catch (error) {
     unstable_rethrow(error);
-    return null;
+    return unavailable(null);
   }
+}
+
+function refreshBlog(path: string) {
+  revalidateTag(blogCacheTag, { expire: 0 });
+  revalidatePath("/blog");
+  revalidatePath(path);
+  revalidatePath("/sitemap.xml");
 }
 
 function isDuplicateKey(error: unknown): boolean {
@@ -172,5 +212,6 @@ export async function createBlogPost(input: BlogPostInput): Promise<
     throw error;
   }
 
+  refreshBlog(path);
   return { created: true, slug: input.slug, path };
 }

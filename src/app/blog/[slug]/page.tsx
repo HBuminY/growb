@@ -7,7 +7,7 @@ import { Updated } from "@/components/updated";
 import { Badge } from "@/components/ui/badge";
 import { blogIndexPage, blogPostPath } from "@/content/blog";
 import { homeCrumb } from "@/content/pages";
-import { getBlogPost } from "@/lib/blog";
+import { getBlogPost, listBlogPostParams } from "@/lib/blog";
 import { contentExcerpt, contentParagraphs } from "@/lib/blog-post";
 import { toIsoDate } from "@/lib/dates";
 import { createMetadata } from "@/lib/metadata";
@@ -15,7 +15,20 @@ import { breadcrumbJsonLd, type Crumb } from "@/lib/structured-data";
 
 type RouteParams = { slug: string };
 
+/**
+ * Cache Components requires generateStaticParams to return a param.
+ * An empty blog has no slugs yet, so the build validates this stand-in
+ * and the page responds with not-found. It is not a published URL.
+ */
+const buildPlaceholderSlug = "__placeholder__";
+
 export const instant = false;
+
+export async function generateStaticParams() {
+  const posts = await listBlogPostParams();
+  if (posts.length === 0) return [{ slug: buildPlaceholderSlug }];
+  return posts.map((post) => ({ slug: post.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -23,6 +36,8 @@ export async function generateMetadata({
   params: Promise<RouteParams>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === buildPlaceholderSlug) notFound();
+
   const post = await getBlogPost(slug);
   if (!post) notFound();
 
@@ -42,6 +57,8 @@ export default async function BlogPostPage({
   params: Promise<RouteParams>;
 }) {
   const { slug } = await params;
+  if (slug === buildPlaceholderSlug) notFound();
+
   const post = await getBlogPost(slug);
   if (!post) notFound();
 

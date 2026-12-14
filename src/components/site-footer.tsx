@@ -7,6 +7,7 @@ import {
   GrowBLogo,
 } from "@/components/growb-logo";
 import { site } from "@/config/site";
+import { blogIndexPage } from "@/content/blog";
 import { legalPages } from "@/content/legal";
 import { headerNav, pages } from "@/content/pages";
 import { services } from "@/content/services";
@@ -91,6 +92,11 @@ export function SiteFooter() {
               <li>
                 <Link href={pages.editorial.path} className={footerLinkClass}>
                   {pages.editorial.nav}
+                </Link>
+              </li>
+              <li>
+                <Link href={blogIndexPage.path} className={footerLinkClass}>
+                  {blogIndexPage.heading}
                 </Link>
               </li>
             </ul>

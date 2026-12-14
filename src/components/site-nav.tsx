@@ -15,6 +15,7 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import { Separator } from "@/components/ui/separator";
+import { blogIndexPage } from "@/content/blog";
 import { headerNav, pages } from "@/content/pages";
 import { getServicesByCategory, serviceCategories } from "@/content/services";
 import { cn } from "@/lib/utils";
@@ -128,6 +129,27 @@ export function SiteNav() {
               </NavigationMenuItem>
             );
           })}
+
+        <NavigationMenuItem value="blog">
+          <NavigationMenuLink
+            render={<Link href={blogIndexPage.path} />}
+            aria-current={
+              pathname === blogIndexPage.path ||
+              pathname.startsWith(`${blogIndexPage.path}/`)
+                ? "page"
+                : undefined
+            }
+            className={cn(
+              "inline-flex h-11 items-center rounded-[4px] px-3 py-2 text-[0.9375rem] font-semibold tracking-[-0.01em] transition-colors sm:h-12 sm:px-4 sm:text-base",
+              pathname === blogIndexPage.path ||
+                pathname.startsWith(`${blogIndexPage.path}/`)
+                ? "bg-paper text-foreground underline decoration-leaf decoration-2 underline-offset-[6px]"
+                : "text-foreground/85 hover:bg-paper hover:text-foreground",
+            )}
+          >
+            {blogIndexPage.heading}
+          </NavigationMenuLink>
+        </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
   );
