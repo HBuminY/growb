@@ -1,6 +1,7 @@
 import "server-only";
 
 import { asc, desc, eq } from "drizzle-orm";
+import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 import { cache } from "react";
 
@@ -82,21 +83,34 @@ const readPost = cache(async (slug: string): Promise<BlogPostRecord | null> => {
   };
 });
 
-export async function listBlogPosts(): Promise<BlogPostSummary[]> {
-  await connection();
-  return readPosts();
+async function readPostsOrEmpty(): Promise<BlogPostSummary[]> {
+  try {
+    return await readPosts();
+  } catch (error) {
+    unstable_rethrow(error);
+    return [];
+  }
 }
 
-/** Sitemap omits the blog when this process has no database configuration. */
+export async function listBlogPosts(): Promise<BlogPostSummary[]> {
+  await connection();
+  return readPostsOrEmpty();
+}
+
+/** Omits blog URLs when MySQL is unset or cannot be reached. */
 export async function listBlogPostsForSitemap(): Promise<BlogPostSummary[]> {
   if (!mysqlConfigured()) return [];
-  await connection();
-  return readPosts();
+  return readPostsOrEmpty();
 }
 
 export async function getBlogPost(slug: string): Promise<BlogPostRecord | null> {
   await connection();
-  return readPost(slug);
+  try {
+    return await readPost(slug);
+  } catch (error) {
+    unstable_rethrow(error);
+    return null;
+  }
 }
 
 function isDuplicateKey(error: unknown): boolean {

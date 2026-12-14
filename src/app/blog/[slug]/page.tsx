@@ -15,6 +15,8 @@ import { breadcrumbJsonLd, type Crumb } from "@/lib/structured-data";
 
 type RouteParams = { slug: string };
 
+export const instant = false;
+
 export async function generateMetadata({
   params,
 }: {

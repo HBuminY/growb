@@ -17,11 +17,9 @@ const crumbs = [
   { name: blogIndexPage.heading, path: blogIndexPage.path },
 ] as const satisfies readonly Crumb[];
 
-export async function generateMetadata() {
-  const posts = await listBlogPosts();
-  if (posts.length === 0) notFound();
-  return createMetadata(blogIndexPage);
-}
+export const instant = false;
+
+export const metadata = createMetadata(blogIndexPage);
 
 export default async function BlogIndexPage() {
   const posts = await listBlogPosts();

@@ -143,6 +143,7 @@ export function mysqlPoolOptions(): PoolOptions {
   return {
     ...mysqlCredentials({ required: true }),
     connectionLimit: connectionLimit(process.env.DB_CONNECTION_LIMIT),
+    connectTimeout: 5000,
     waitForConnections: true,
     queueLimit: 0,
     enableKeepAlive: true,
