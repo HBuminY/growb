@@ -1,7 +1,7 @@
 import "server-only";
 
 import { cacheLife, cacheTag, revalidatePath, revalidateTag } from "next/cache";
-import { asc, desc, eq } from "drizzle-orm";
+import { asc, desc, eq, sql } from "drizzle-orm";
 import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 import { cache } from "react";
@@ -10,12 +10,15 @@ import { blogPostPath } from "@/content/blog";
 import { getDb } from "@/db/client";
 import { mysqlConfigured } from "@/db/hostinger";
 import { blogPostSources, blogPosts } from "@/db/schema";
-import type { BlogPostInput } from "@/lib/blog-post";
+import { contentExcerpt, type BlogPostInput } from "@/lib/blog-post";
 
 export type BlogPostSummary = {
   slug: string;
   header: string;
   title: string;
+  writer: string;
+  excerpt: string;
+  sourceCount: number;
   createdAt: Date;
 };
 
@@ -38,15 +41,42 @@ export type BlogPostRecord = {
 const blogCacheTag = "blog";
 
 const readPosts = cache(async (): Promise<BlogPostSummary[]> => {
-  return getDb()
-    .select({
-      slug: blogPosts.slug,
-      header: blogPosts.header,
-      title: blogPosts.title,
-      createdAt: blogPosts.createdAt,
-    })
-    .from(blogPosts)
-    .orderBy(desc(blogPosts.createdAt), desc(blogPosts.id));
+  const db = getDb();
+  const [rows, sourceCounts] = await Promise.all([
+    db
+      .select({
+        id: blogPosts.id,
+        slug: blogPosts.slug,
+        header: blogPosts.header,
+        title: blogPosts.title,
+        writer: blogPosts.writer,
+        content: blogPosts.content,
+        createdAt: blogPosts.createdAt,
+      })
+      .from(blogPosts)
+      .orderBy(desc(blogPosts.createdAt), desc(blogPosts.id)),
+    db
+      .select({
+        blogPostId: blogPostSources.blogPostId,
+        count: sql<number>`count(*)`,
+      })
+      .from(blogPostSources)
+      .groupBy(blogPostSources.blogPostId),
+  ]);
+
+  const countByPost = new Map(
+    sourceCounts.map((item) => [item.blogPostId, Number(item.count)]),
+  );
+
+  return rows.map((row) => ({
+    slug: row.slug,
+    header: row.header,
+    title: row.title,
+    writer: row.writer,
+    excerpt: contentExcerpt(row.content, 175),
+    sourceCount: countByPost.get(row.id) ?? 0,
+    createdAt: row.createdAt,
+  }));
 });
 
 const readPost = cache(async (slug: string): Promise<BlogPostRecord | null> => {

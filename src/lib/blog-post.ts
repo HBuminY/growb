@@ -183,3 +183,16 @@ export function contentParagraphs(content: string): string[] {
     .map((part) => part.trim())
     .filter((part) => part.length > 0);
 }
+
+export function readingTimeMinutes(content: string): number {
+  const words = content.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
+
+export function sourceHost(link: string): string {
+  try {
+    return new URL(link).hostname.replace(/^www\./, "");
+  } catch {
+    return link;
+  }
+}

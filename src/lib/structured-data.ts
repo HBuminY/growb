@@ -6,38 +6,47 @@ export type Crumb = {
 };
 
 /**
- * Article JSON-LD for a future page that shows a headline, dates, a real author,
- * and an image. Do not call it until those values are visible on that page.
- * Invented authors, reviews, and ratings do not belong here.
+ * Article JSON-LD describing only what the page visibly renders: headline,
+ * excerpt, publication date, real visible writer, and optional author/image URLs
+ * when those also appear on the page.
  */
 export function articleJsonLd(input: {
   title: string;
   description: string;
   path: string;
   published: string;
-  updated: string;
+  updated?: string;
   authorName: string;
-  authorPath: string;
-  imagePath: string;
+  authorPath?: string;
+  imagePath?: string;
 }) {
   const origin = siteUrl();
-  return {
+  const author: Record<string, unknown> = {
+    "@type": "Person",
+    name: input.authorName,
+  };
+  if (input.authorPath) {
+    author.url = absoluteUrl(input.authorPath);
+  }
+
+  const data: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: input.title,
     description: input.description,
     datePublished: input.published,
-    dateModified: input.updated,
+    dateModified: input.updated ?? input.published,
     mainEntityOfPage: absoluteUrl(input.path),
-    image: [absoluteUrl(input.imagePath)],
-    author: {
-      "@type": "Person",
-      name: input.authorName,
-      url: absoluteUrl(input.authorPath),
-    },
+    author,
     publisher: { "@id": `${origin}/#organization` },
     inLanguage: site.language,
   };
+
+  if (input.imagePath) {
+    data.image = [absoluteUrl(input.imagePath)];
+  }
+
+  return data;
 }
 
 export function siteGraphJsonLd() {
@@ -51,6 +60,9 @@ export function siteGraphJsonLd() {
   };
   if (site.email) {
     organization.email = site.email;
+  }
+  if (site.instagram) {
+    organization.sameAs = [site.instagram];
   }
 
   return {
