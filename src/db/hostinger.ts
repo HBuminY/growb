@@ -113,6 +113,11 @@ function readMysqlCredentials(): MysqlCredentials | undefined {
   return undefined;
 }
 
+/** True when DB_USER or DATABASE_URL names a database. A partial DB_* set still throws. */
+export function mysqlConfigured(): boolean {
+  return mysqlCredentials({ required: false }).user !== "";
+}
+
 export function mysqlCredentials(options?: {
   required?: boolean;
 }): MysqlCredentials {

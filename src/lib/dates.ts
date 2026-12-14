@@ -1,3 +1,8 @@
+/** UTC calendar day for a stored timestamp. Sitemap lastmod uses this string. */
+export function toIsoDate(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
 /** Formats a YYYY-MM-DD content date for readers. The sitemap uses the same string. */
 export function formatUpdated(isoDate: string) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
