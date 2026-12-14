@@ -3,12 +3,12 @@ import { notFound } from "next/navigation";
 
 import { Breadcrumb } from "@/components/breadcrumb";
 import { ButtonLink } from "@/components/button-link";
-import { GrowBHoneycombWatermark, HexDot } from "@/components/growb-logo";
+import { GrowBHoneycombWatermark } from "@/components/growb-logo";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Updated } from "@/components/updated";
 import { pages } from "@/content/pages";
-import { getService, serviceCategories, services } from "@/content/services";
+import { getService, services } from "@/content/services";
 import { createMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd, type Crumb } from "@/lib/structured-data";
 
@@ -42,8 +42,6 @@ export default async function ServicePage({
   const service = getService(slug);
   if (!service) notFound();
 
-  const category = serviceCategories.find((c) => c.id === service.category);
-
   const crumbs = [
     { name: "Ana sayfa", path: pages.home.path },
     { name: pages.services.heading, path: pages.services.path },
@@ -58,7 +56,6 @@ export default async function ServicePage({
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 sm:px-10">
           <Breadcrumb items={crumbs} />
           <PageHeader
-            eyebrow={category?.title}
             heading={service.title}
             lede={service.description}
             actions={
@@ -81,10 +78,6 @@ export default async function ServicePage({
           <div className="relative flex flex-col gap-5 overflow-hidden rounded-[6px] border border-border border-t-2 border-t-clay bg-background p-6 sm:p-8">
             <GrowBHoneycombWatermark className="absolute -right-8 -bottom-10 h-36 w-auto opacity-[0.1]" />
             <div className="relative flex flex-col gap-1">
-              <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                <HexDot />
-                <span>Kapsam</span>
-              </span>
               <h2 className="font-heading text-xl font-semibold text-foreground">
                 Ne teslim edilir
               </h2>
@@ -110,10 +103,6 @@ export default async function ServicePage({
 
           <div className="flex flex-col gap-5 rounded-[6px] border border-border border-t-2 border-t-clay/70 bg-background p-6 sm:p-8">
             <div className="flex flex-col gap-1">
-              <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                <HexDot className="text-onyx" />
-                <span>Süreç</span>
-              </span>
               <h2 className="font-heading text-xl font-semibold text-foreground">
                 Nasıl ilerler
               </h2>

@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { createPortal } from "react-dom";
 import {
   Maximize2Icon,
   PauseIcon,
@@ -11,7 +18,6 @@ import {
   XIcon,
 } from "lucide-react";
 
-import { HexDot } from "@/components/growb-logo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +29,10 @@ type HeroVideoTriggerProps = {
   className?: string;
 };
 
+const subscribeNoop = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 export function HeroVideoTrigger({
   mp4Src,
   posterSrc,
@@ -30,6 +40,11 @@ export function HeroVideoTrigger({
   buttonLabel = "Tanıtım filmimiz",
   className,
 }: HeroVideoTriggerProps) {
+  const isClient = useSyncExternalStore(
+    subscribeNoop,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -138,30 +153,32 @@ export function HeroVideoTrigger({
       <div className={cn("flex flex-col items-start gap-2.5", className)}>
         <Button
           type="button"
-          size="xl"
+          size="default"
           onClick={handleOpen}
-          className="h-14 gap-3.5 px-7 text-lg sm:h-16 sm:px-8 sm:text-xl"
+          className="h-10 gap-2.5 px-4 text-sm font-semibold sm:h-11 sm:px-5 sm:text-[0.9375rem]"
         >
-          <span className="inline-flex size-8 items-center justify-center rounded-[3px] bg-onyx text-clay sm:size-9">
-            <PlayIcon className="size-4 translate-x-[0.5px] fill-current sm:size-4.5" aria-hidden="true" />
+          <span className="inline-flex size-6 items-center justify-center rounded-[3px] bg-onyx text-clay">
+            <PlayIcon className="size-3 translate-x-[0.5px] fill-current" aria-hidden="true" />
           </span>
           <span>{buttonLabel}</span>
         </Button>
       </div>
 
-      {/* Full-screen theater video overlay (mounted so click triggers unmuted play synchronously) */}
-      <div
-        role="dialog"
-        aria-modal={isOpen ? "true" : undefined}
-        aria-label={label}
-        aria-hidden={!isOpen}
-        className={cn(
-          "fixed inset-0 z-50 flex items-center justify-center bg-onyx transition-opacity duration-200",
-          isOpen
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none invisible opacity-0",
-        )}
-      >
+      {/* Full-screen theater video overlay portaled to body so it always stacks above the sticky header */}
+      {isClient
+        ? createPortal(
+            <div
+              role="dialog"
+              aria-modal={isOpen ? "true" : undefined}
+              aria-label={label}
+              aria-hidden={!isOpen}
+              className={cn(
+                "fixed inset-0 z-[100] flex items-center justify-center bg-onyx transition-opacity duration-200",
+                isOpen
+                  ? "pointer-events-auto opacity-100"
+                  : "pointer-events-none invisible opacity-0",
+              )}
+            >
         <video
           ref={videoRef}
           playsInline
@@ -181,11 +198,7 @@ export function HeroVideoTrigger({
         </video>
 
         {/* Top bar: close button */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-onyx/80 via-onyx/35 to-transparent p-4 sm:p-6">
-          <span className="inline-flex items-center gap-2 text-xs font-medium text-paper/85">
-            <HexDot className="text-clay" />
-            <span>GrowB · Dijital Büyüme Ajansı</span>
-          </span>
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-end bg-gradient-to-b from-onyx/80 via-onyx/35 to-transparent p-4 sm:p-6">
           <Button
             type="button"
             variant="inverse"
@@ -276,7 +289,10 @@ export function HeroVideoTrigger({
             </Button>
           </div>
         </div>
-      </div>
+      </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 }

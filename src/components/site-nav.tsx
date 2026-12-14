@@ -33,13 +33,13 @@ export function SiteNav() {
       onValueChange={setMenuValue}
       aria-label="Ana menü"
     >
-      <NavigationMenuList className="flex-wrap justify-start gap-0.5 sm:gap-2">
+      <NavigationMenuList className="flex-wrap justify-start gap-1 sm:gap-2">
         <NavigationMenuItem value="services">
           <NavigationMenuTrigger
             className={cn(
               servicesActive
                 ? "bg-card text-foreground underline decoration-leaf decoration-2 underline-offset-[6px]"
-                : "text-muted-foreground hover:text-foreground",
+                : "text-foreground/85 hover:text-foreground",
             )}
           >
             {pages.services.nav}
@@ -117,10 +117,10 @@ export function SiteNav() {
                   render={<Link href={page.path} />}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "inline-flex h-9 items-center rounded-[4px] px-2 py-1.5 text-sm font-medium transition-colors sm:px-3",
+                    "inline-flex h-11 items-center rounded-[4px] px-3 py-2 text-[0.9375rem] font-semibold tracking-[-0.01em] transition-colors sm:h-12 sm:px-4 sm:text-base",
                     active
                       ? "bg-paper text-foreground underline decoration-leaf decoration-2 underline-offset-[6px]"
-                      : "text-muted-foreground hover:bg-paper hover:text-foreground",
+                      : "text-foreground/85 hover:bg-paper hover:text-foreground",
                   )}
                 >
                   {page.nav}

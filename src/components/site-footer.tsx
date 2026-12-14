@@ -5,7 +5,6 @@ import { ButtonLink } from "@/components/button-link";
 import {
   GrowBHoneycombWatermark,
   GrowBLogo,
-  HexDot,
 } from "@/components/growb-logo";
 import { site } from "@/config/site";
 import { legalPages } from "@/content/legal";
@@ -25,10 +24,6 @@ export function SiteFooter() {
         {/* Top statement + CTAs */}
         <div className="flex flex-col gap-8 border-b border-white/12 pb-12 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex max-w-xl flex-col gap-3">
-            <span className="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-[#a8a79f]">
-              <HexDot className="text-clay" />
-              <span>GrowB · Nevşehir &amp; Kapadokya</span>
-            </span>
             <p className="font-heading text-3xl leading-[1.08] font-semibold tracking-tight text-paper sm:text-4xl">
               İşinizi büyütecek{" "}
               <span className="type-serif-accent block text-[#efc07b] sm:inline">

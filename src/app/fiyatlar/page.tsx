@@ -4,7 +4,6 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { ButtonLink } from "@/components/button-link";
 import {
   GrowBHoneycombWatermark,
-  HexDot,
   HexStepProgress,
 } from "@/components/growb-logo";
 import { JsonLd } from "@/components/json-ld";
@@ -127,7 +126,6 @@ export default function PricesPage() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 sm:px-10">
           <Breadcrumb items={crumbs} />
           <PageHeader
-            eyebrow="Açık fiyat ve kapsam"
             heading={page.heading}
             lede={page.description}
           />
@@ -176,12 +174,6 @@ export default function PricesPage() {
                 ) : null}
                 <div className="relative flex flex-col gap-5">
                   <div className="flex flex-col gap-2">
-                    <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                      <HexDot
-                        className={offer.featured ? "text-leaf" : "text-onyx/35"}
-                      />
-                      <span>{offer.tag}</span>
-                    </span>
                     <h3 className="font-heading text-xl font-semibold text-foreground">
                       {offer.name}
                     </h3>

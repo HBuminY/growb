@@ -33,7 +33,6 @@ export default function ServicesPage() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 sm:px-10">
           <Breadcrumb items={crumbs} />
           <PageHeader
-            eyebrow="13 uzmanlık · Tek ekip"
             heading={page.heading}
             lede={page.description}
             actions={

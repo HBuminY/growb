@@ -9,7 +9,7 @@ import {
 import { Breadcrumb } from "@/components/breadcrumb";
 import { ButtonLink } from "@/components/button-link";
 import { ContactForm } from "@/components/contact-form";
-import { GrowBHoneycombWatermark, HexDot } from "@/components/growb-logo";
+import { GrowBHoneycombWatermark } from "@/components/growb-logo";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Updated } from "@/components/updated";
@@ -38,7 +38,6 @@ export default function ContactPage() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 sm:px-10">
           <Breadcrumb items={crumbs} />
           <PageHeader
-            eyebrow="Aracı çağrı merkezi yok"
             heading={page.heading}
             lede={page.description}
           />
@@ -53,10 +52,6 @@ export default function ContactPage() {
               <div className="relative flex flex-col gap-5 overflow-hidden rounded-[6px] border border-border border-t-2 border-t-clay bg-background p-6 sm:p-7">
                 <GrowBHoneycombWatermark className="absolute -right-8 -bottom-10 h-36 w-auto opacity-[0.1]" />
                 <div className="relative flex flex-col gap-1">
-                  <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                    <HexDot />
-                    <span>Doğrudan hat</span>
-                  </span>
                   <h2 className="font-heading text-lg font-semibold text-foreground">
                     Telefon ve WhatsApp
                   </h2>

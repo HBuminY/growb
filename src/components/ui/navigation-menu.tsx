@@ -57,7 +57,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-[4px] px-2 py-1.5 text-sm font-medium transition-colors outline-none hover:bg-paper hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-paper data-popup-open:text-foreground data-open:bg-paper data-open:text-foreground sm:px-3"
+  "group/navigation-menu-trigger inline-flex h-11 w-max items-center justify-center rounded-[4px] px-3 py-2 text-[0.9375rem] font-semibold tracking-[-0.01em] transition-colors outline-none hover:bg-paper hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-paper data-popup-open:text-foreground data-open:bg-paper data-open:text-foreground sm:h-12 sm:px-4 sm:text-base"
 )
 
 function NavigationMenuTrigger({
@@ -72,7 +72,7 @@ function NavigationMenuTrigger({
       {...props}
     >
       {children}{" "}
-      <ChevronDownIcon className="relative top-px ml-1 size-3 transition duration-300 group-data-popup-open/navigation-menu-trigger:rotate-180 group-data-open/navigation-menu-trigger:rotate-180" aria-hidden="true" />
+      <ChevronDownIcon className="relative top-px ml-1.5 size-4 transition duration-300 group-data-popup-open/navigation-menu-trigger:rotate-180 group-data-open/navigation-menu-trigger:rotate-180" aria-hidden="true" />
     </NavigationMenuPrimitive.Trigger>
   )
 }
