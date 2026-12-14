@@ -9,7 +9,9 @@
     "lint": "eslint",
     "indexnow": "node scripts/ping-indexnow.mjs",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "node scripts/seed-blog.mjs",
+    "db:up": "docker compose up -d --wait && npm run db:migrate && npm run db:seed"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

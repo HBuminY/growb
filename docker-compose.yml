@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: growb-mysql
+    environment:
+      MYSQL_DATABASE: growb
+      MYSQL_USER: growb
+      MYSQL_PASSWORD: growb
+      MYSQL_ROOT_PASSWORD: growb
+    ports:
+      - "127.0.0.1:3307:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-ugrowb", "-pgrowb"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - growb-mysql:/var/lib/mysql
+
+volumes:
+  growb-mysql:
