@@ -15,6 +15,7 @@ import type { BlogPostInput } from "@/lib/blog-post";
 export type BlogPostSummary = {
   slug: string;
   header: string;
+  title: string;
   createdAt: Date;
 };
 
@@ -41,6 +42,7 @@ const readPosts = cache(async (): Promise<BlogPostSummary[]> => {
     .select({
       slug: blogPosts.slug,
       header: blogPosts.header,
+      title: blogPosts.title,
       createdAt: blogPosts.createdAt,
     })
     .from(blogPosts)

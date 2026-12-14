@@ -13,13 +13,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const posts = await listBlogPostsForSitemap();
-  if (posts.length === 0) return pages;
-
-  const newest = toIsoDate(posts[0].createdAt);
+  const blogUpdated =
+    posts.length > 0 ? toIsoDate(posts[0].createdAt) : blogIndexPage.updated;
 
   return [
     ...pages,
-    { url: absoluteUrl(blogIndexPage.path), lastModified: newest },
+    { url: absoluteUrl(blogIndexPage.path), lastModified: blogUpdated },
     ...posts.map((post) => ({
       url: absoluteUrl(blogPostPath(post.slug)),
       lastModified: toIsoDate(post.createdAt),

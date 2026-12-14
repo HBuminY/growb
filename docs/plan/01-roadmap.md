@@ -32,10 +32,10 @@ The addresses that are open:
 | `/gizlilik-politikasi` | Privacy |
 | `/cerez-politikasi` | Cookies |
 | `/mesafeli-hizmet-sozlesmesi` | Distance-service contract |
-| `/blog` | Writing index. 404 until a post is stored |
+| `/blog` | Writing index. Stays up when nothing is stored yet |
 | `/blog/[slug]` | One stored post |
 
-City URLs from the old site stay closed. `/blog` and `/blog/[slug]` are served for stored posts. An empty `/blog` is a 404. This phase is done for that map.
+City URLs from the old site stay closed. `/blog` lists stored posts and says when none are stored yet. `/blog/[slug]` is one stored post. This phase is done for that map.
 
 ## Phase 2. Copy
 
