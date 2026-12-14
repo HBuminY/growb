@@ -19,7 +19,7 @@ The guide's sentence: "GrowB 2027 standardında bir ajans: trafik değil dönü�
 - Radical transparency: a live client portal, raw data, and plain contracts, quotes, and invoices.
 - People stay responsible. The operation uses AI. Scope is defined like a product. The business result is measured.
 
-The motto for this project, given separately, is **İşinizi büyütecek gerçek çözüm sunan ajansınız.** The English gloss "we are the real deal" is a note for us. Do not print an English slogan, and do not print a clumsy Turkish rendering of that gloss.
+The motto for this project, given separately, is **İşinizi büyütecek gerçek çözüm sunan dijital ajansınız.** The English gloss "we are the real deal" is a note for us. Do not print an English slogan, and do not print a clumsy Turkish rendering of that gloss.
 
 ## What it sells
 

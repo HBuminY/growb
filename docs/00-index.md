@@ -13,4 +13,4 @@ If two notes disagree, use this order: the law and Google's rules, then the bran
 | [SEO-conventions](SEO-conventions/00-index.md) | Google and AI-search rules. |
 | [workflows/SEO-VERIFY.md](workflows/SEO-VERIFY.md) | The order of a single-page audit. |
 
-The theme is in `src/app/globals.css`: crisp white `#FFFFFF` and warm paper `#F4F3EB` alternating bands, onyx `#0C090D` text and dark footer, graphite `#66665F` muted text, sunlit clay `#EFC07B` primary buttons, and autumn leaf `#E67333` micro-accents and focus ring. What is built, and what is still open, is in the [roadmap](plan/01-roadmap.md).
+The theme is in `src/app/globals.css`: crisp white `#FFFFFF` and warm paper `#F4F3EB` alternating bands, a `#EBE9DF` hero studio ground, onyx `#0C090D` text, mid-page manifesto/metrics band (`#171518` dark cards), and footer, graphite `#66665F` muted text, sunlit clay `#EFC07B` primary buttons and card borders, and autumn leaf `#E67333` accents and focus ring. Decorative dotted eyebrow labels are not used. What is built, and what is still open, is in the [roadmap](plan/01-roadmap.md).

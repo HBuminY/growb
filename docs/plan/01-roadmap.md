@@ -1,6 +1,6 @@
 # Roadmap
 
-Do not skip ahead. A later phase is not done while an earlier one is open. The public site uses alternating crisp white `#FFFFFF` and warm paper `#F4F3EB` editorial bands, onyx text and dark footer `#0C090D`, sunlit clay `#EFC07B` primary buttons, and autumn leaf `#E67333` micro-accents. The header logo is `public/brand/growb_logo.svg`. Home, services, each service, prices, about, contact, the editorial rules, and the four legal pages are Turkish and server-rendered. City doorway URLs were not opened. Server-side validation for the `/iletisim` call-request form is built, while enquiry delivery/persistence and the client portal remain open.
+Do not skip ahead. A later phase is not done while an earlier one is open. The public site uses alternating crisp white `#FFFFFF` and warm paper `#F4F3EB` editorial bands, a `#EBE9DF` hero studio backdrop, onyx `#0C090D` text, mid-page manifesto/metrics band, and dark footer, sunlit clay `#EFC07B` primary buttons and service card borders, and autumn leaf `#E67333` accents. The header logo is `public/brand/growb_logo.svg`, with a collapsible mobile menu on small screens. Home, services, each service, prices, about, contact, the editorial rules, and the four legal pages are Turkish and server-rendered. City doorway URLs were not opened. Server-side validation for the `/iletisim` call-request form is built, while enquiry delivery/persistence and the client portal remain open.
 
 ## Phase 0. Rules and theme
 
@@ -45,16 +45,22 @@ Apply the [voice rules](../content/00-voice.md) and the [brand voice](../brand/0
 - About: Nevşehir / Cappadocia, GrowB as the publisher, and the founder's name only from what is already public.
 - Contact: phone, email, hours. Do not invent an address.
 
-Done for the addresses in phase 1. The copy is Turkish, the prices and conditions are the public ones, and unmeasured rank, speed, and return figures were left out.
+Done for the addresses in phase 1. The copy is Turkish, the prices and conditions are the public ones, rank guarantees stay out, and the four agency-approved performance/service metrics appear in the homepage Onyx band.
 
 ## Phase 3. Build the pages
 
-Put that copy on server-rendered pages using shadcn/ui primitives (`card`, `badge`, `separator`, `accordion`, `alert`, `button`, `input`, `checkbox`, `field`, `navigation-menu`). Color and type come from the theme variables. `className` is for layout. The header navigation opens `Hizmetler` as a 3-category dropdown while keeping `/hizmetler` and all 13 service URLs linked directly in page HTML.
+Put that copy on server-rendered pages using shadcn/ui primitives (`card`, `badge`, `separator`, `accordion`, `alert`, `button`, `input`, `checkbox`, `field`, `navigation-menu`). Color and type come from the theme variables. `className` is for layout. The sticky header (`~108px` desktop height) opens `Hizmetler` as a 3-category dropdown on desktop while keeping `/hizmetler` and all 13 service URLs linked directly in page HTML, and collapses into a toggleable mobile menu (`src/components/mobile-nav.tsx`) with an expandable `Hizmetler` submenu below `md`. Decorative dotted eyebrow badges were removed site-wide.
 
-- **Home (`/`):** Two-column hero (motto `h1`, primary/secondary CTAs, direct phone, and scope summary card), open 4-step process row, 3 service pillars grouping the 13 services (not a 13-card grid), sectors and live client builds, interactive FAQ accordion (`keepMounted` so all answers remain in server-rendered HTML), and a closing CTA card with WhatsApp link.
+- **Home (`/`):**
+  - Full-viewport studio hero (`#EBE9DF`) with left-aligned motto `h1` (`"İşinizi büyütecek gerçek çözüm sunan dijital ajansınız."`), compact left-aligned description, prominent `"Görüşme isteyin →"` primary CTA + `"Paket ve fiyatlar"`, large direct phone link (icon + number only), full-height vertical founder portrait (`src/assets/hero-poster.png`) centered up near the navbar, and the `"Tanıtım filmimiz"` showreel trigger (`src/components/hero-video.tsx`, portaled to `document.body` at `z-[100]` above the sticky header; on mobile, overlaid centered below the portrait's crossed arms).
+  - Scope highlights card (`"Her şey şeffaf, her şey hızlı"`) with a 3× honeycomb watermark, setup/payment/ownership facts, and an `"Arayın veya yazın"` WhatsApp button with the WhatsApp logo.
+  - 2-row slow counter-scrolling live client references marquee (`"İşlerini büyüttüğümüz referanslarımız."`) featuring all 7 client builds from `growbdijital.com` with local logos (`public/clients/*`), cities, and external links (pauses on hover/focus).
+  - Services section (`"Bütün dijital ihtiyaçlarınız, tek çatıda."`) with a 2-column agency positioning statement above 3 full-bordered (`border-2 border-clay/80`) service category cards grouping all 13 services.
+  - Deep Onyx (`#0C090D`) manifesto & metrics band pairing the uppercase agency manifesto (`"CİRONUZU ARTIRAN SATIŞ SİSTEMLERİ TESADÜFEN OLMAZ. BİZ İŞİMİZİ ASLA ŞANSA BIRAKMIYORUZ."`) with `"Rakamlarla İspatlanmış Gerçek Etki."` and 4 `--ink-soft` metric cards (`< 1.2 sn`, `10 sn`, `%84`, `1 Yıl`).
+  - Sectors and live projects band, interactive FAQ accordion (`keepMounted` so all answers remain in server-rendered HTML), and closing `"Nasıl ilerleyelim?"` action rows with WhatsApp link.
 - **Services (`/hizmetler` and `/hizmetler/[slug]`):** 13 services grouped under the 3 pillars with per-category numbering; each detail page pairs deliverable and step cards with links to `/fiyatlar` and `/iletisim`.
 - **Prices (`/fiyatlar`):** Payment-model alert (`%50 başlangıç, %50 teslim`), 3 intro offer cards with `İlk kurulum` highlighted, 3 setup summary cards (`Temel Petek`, `Büyüme Kovanı`, `Altın Kovan`), and the comparison table with a fixed-width sticky label column on mobile.
-- **About, editorial rules, contact, and legal:** Card-structured editorial pages and a 3-column footer.
+- **About, editorial rules, contact, and legal:** Card-structured editorial pages and a 4-column directory footer with top statement and CTAs.
 
 Done for the addresses in phase 1. Each returns 200 from the server, `curl` shows the title and main text, and desktop (`1440x900`) and mobile (`390x844`) layouts pass visual checks without horizontal overflow.
 

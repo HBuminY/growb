@@ -17,6 +17,6 @@ The guide lists "Şeffaflık", "Ölçülebilir sonuç", "Sorumluluk", and "Netli
 - AI as a show
 - An empty promise
 
-The live site's "haritada 1. sıra", "ultrasonik hız", "1.2 saniye", and any growth rate written without a measurement belong on that list. When rewriting, if there is no dated method, there is no number.
+The live site's "haritada 1. sıra" and "ultrasonik hız" claims stay off the site. Do not publish a rank guarantee or an invented figure; the four homepage metrics (`< 1.2 sn`, `10 sn`, `%84`, `1 Yıl`) are the agency's explicitly approved performance/service targets and case averages carried from growbdijital.com.
 
-The motto stays "İşinizi büyütecek gerçek çözüm sunan ajansınız." Do not print "gerçek deal", "büyüme hack'i", or "oyun değiştirici".
+The motto stays "İşinizi büyütecek gerçek çözüm sunan dijital ajansınız." Do not print "gerçek deal", "büyüme hack'i", or "oyun değiştirici".

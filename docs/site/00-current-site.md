@@ -59,6 +59,6 @@ Setup packages: "Temel Petek" ₺39,900 + VAT, 12 days. "Büyüme Kovanı" ₺89
 
 City doorway pages: Kırşehir, Nevşehir, Cappadocia, Konya, Aksaray. The same text with the city swapped. The SEO notes treat that as thin. In phase 1, either write one solid local page, or open a city page only when it contains work that belongs to that city.
 
-Live project names on the site: Adana Eşya Depolama, Adana Evden Eve Asansörlü, Mersin Uzman Eller, Öz Aksaray Ekspres. Keep one as a reference only if the work can still be shown and the measurement note is not inflated. The footnote about the first 90 days does not move unless the raw comparison exists.
+Live client references on the site (7 total, carried into the homepage 2-row marquee with their local logos under `public/clients/` and direct links to their live sites): Kırşehir Aybar Nakliyat, Konya Lider Nakliyat, Esen 26 Nakliyat, Adana Eşya Depolama, Adana Evden Eve Asansörlü, Mersin Uzman Eller, and Öz Aksaray Ekspres. Rank-guarantee badges ("1. sıra") from the old modal cards are not carried over.
 
 The forms (a free review, a 15-minute call) stay. They do not send without KVKK consent. Freight, clinic, and hotel match the audience in the brand guide.

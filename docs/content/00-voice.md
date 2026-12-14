@@ -20,6 +20,6 @@ The reader is the owner of a freight firm, a clinic, or a hotel, not someone who
 
 ## Motto
 
-İşinizi büyütecek gerçek çözüm sunan ajansınız.
+İşinizi büyütecek gerçek çözüm sunan dijital ajansınız.
 
 That sentence is the main promise. Do not repeat it in every section.

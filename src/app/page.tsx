@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
-  CheckIcon,
   PhoneIcon,
 } from "lucide-react";
 
@@ -123,32 +122,6 @@ const metrics = [
     title: "Kesintisiz Kod & Destek Güvencesi",
     description:
       "GrowB Güvencesi resmi sözleşmemizle yazılım ve barındırma desteği veriyoruz.",
-  },
-] as const;
-
-const sectors = [
-  "Nakliyat ve lojistik firmaları",
-  "Sağlık klinikleri ve uzman merkezler",
-  "Kapadokya butik otelleri ve turizm işletmeleri",
-  "Bölgesinde düzenli talep toplamak isteyen yerel işletmeler",
-] as const;
-
-const liveProjects = [
-  {
-    name: "Adana Eşya Depolama",
-    scope: "Web sitesi ve yerel görünürlük",
-  },
-  {
-    name: "Adana Evden Eve Asansörlü",
-    scope: "Web sitesi ve arama dönüşümü",
-  },
-  {
-    name: "Mersin Uzman Eller",
-    scope: "Web sitesi ve WhatsApp bağlantısı",
-  },
-  {
-    name: "Öz Aksaray Ekspres",
-    scope: "Web sitesi ve iletişim akışı",
   },
 ] as const;
 
@@ -537,66 +510,6 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Band 4: Sectors & Live Projects (Warm Paper) */}
-      <section className="border-y border-border bg-paper py-16 sm:py-24">
-        <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 sm:px-10 lg:grid-cols-2 lg:items-start">
-          <div className="flex flex-col gap-5">
-            <h2 className="type-title text-foreground">
-              Kimler için{" "}
-              <span className="type-serif-accent font-normal">
-                çalışıyoruz?
-              </span>
-            </h2>
-            <p className="max-w-lg text-muted-foreground">
-              İşini büyüten yerel işletmeler ve hizmet markaları için yalnızca
-              ziyaretçi getiren değil, telefon ve mesaj dönüşümü sağlayan
-              sistemler kuruyoruz.
-            </p>
-            <ul className="flex flex-col divide-y divide-border border-y border-border">
-              {sectors.map((sector) => (
-                <li
-                  key={sector}
-                  className="flex items-center gap-3 py-3.5 text-sm font-medium text-foreground"
-                >
-                  <CheckIcon
-                    className="size-4 shrink-0 text-leaf"
-                    aria-hidden="true"
-                  />
-                  <span>{sector}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="relative flex flex-col gap-6 overflow-hidden rounded-[6px] border border-border border-t-2 border-t-clay bg-background p-6 sm:p-8">
-            <GrowBHoneycombWatermark className="absolute -top-6 -right-8 h-32 w-auto opacity-[0.1]" />
-            <div className="relative flex flex-col gap-1.5">
-              <h3 className="font-heading text-xl font-semibold text-foreground">
-                Yayındaki işlerden
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                Kurulumu tamamlanıp yayına alınan mevcut işletme siteleri.
-              </p>
-            </div>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {liveProjects.map((project) => (
-                <li
-                  key={project.name}
-                  className="flex flex-col gap-1 rounded-[4px] border border-border bg-paper p-4"
-                >
-                  <span className="font-heading text-sm font-semibold text-foreground">
-                    {project.name}
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    {project.scope}
-                  </span>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>

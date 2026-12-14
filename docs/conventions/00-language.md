@@ -14,7 +14,7 @@ Everything a visitor can read on the site is Turkish. That includes page copy, n
 
 `html` `lang` is `tr`. Do not ship an English sentence on a public page, and do not mix the two in one heading or button.
 
-How that Turkish should sound is in [content/00-voice.md](../content/00-voice.md). The motto stays as written: “İşinizi büyütecek gerçek çözüm sunan ajansınız.” Do not translate it into English on the site, and do not invent an English slogan to sit beside it.
+How that Turkish should sound is in [content/00-voice.md](../content/00-voice.md). The motto stays as written: “İşinizi büyütecek gerçek çözüm sunan dijital ajansınız.” Do not translate it into English on the site, and do not invent an English slogan to sit beside it.
 
 ## What this is not
 
