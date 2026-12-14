@@ -15,6 +15,11 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Hostinger blocks the loopback socket Turbopack uses for loader child processes.
+    // On Node.js 24.13.1 and newer, "workerThreads" is ignored and falls back to that socket.
+    turbopackPluginRuntimeStrategy: "forceWorkerThreads",
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [60, 75, 85],
