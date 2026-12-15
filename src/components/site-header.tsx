@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/button-link";
 import { GrowBLogo } from "@/components/growb-logo";
 import { MobileNav } from "@/components/mobile-nav";
 import { SiteNav } from "@/components/site-nav";
+import { ScrollProgressRail } from "@/components/wow/scroll-progress-rail";
 import { pages } from "@/content/pages";
 
 export function SiteHeader() {
@@ -35,6 +36,7 @@ export function SiteHeader() {
         {/* Mobile collapsible menu */}
         <MobileNav />
       </div>
+      <ScrollProgressRail />
     </header>
   );
 }

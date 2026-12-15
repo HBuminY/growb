@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 
 import videoThumbnail from "@/assets/video_thumbnail.png";
-import { AnimatedBorder } from "@/components/animated-border";
+import { TactileTiltCard } from "@/components/wow/tactile-tilt-card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -158,49 +158,42 @@ export function HeroVideoTrigger({
   return (
     <>
       <div className={cn("flex flex-col items-start", fullWidth && "w-full", className)}>
-        <AnimatedBorder
-          borderWidth={3}
-          blur={18}
-          glowOpacity={0.85}
-          duration={3}
-          radius="8px"
-          className={cn(
-            "transition-transform duration-200 hover:-translate-y-0.5",
-            fullWidth && "w-full",
-          )}
+        <TactileTiltCard
+          maxTilt={8.5}
+          className={cn(fullWidth && "w-full")}
         >
           <button
             type="button"
             onClick={handleOpen}
             aria-label={label}
             className={cn(
-              "group relative flex cursor-pointer flex-col overflow-hidden rounded-[6px] bg-onyx text-left shadow-xl transition-shadow duration-200 hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring [container-type:inline-size]",
+              "group relative flex cursor-pointer flex-col overflow-hidden rounded-[6px] bg-onyx text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring [container-type:inline-size]",
               fullWidth
                 ? "w-full p-[clamp(0.875rem,4cqw,1.35rem)]"
                 : "w-[clamp(14.5rem,20vw,19.5rem)] p-[clamp(0.875rem,5cqw,1.25rem)]",
             )}
           >
-            {/* Subtle screen glow */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(239,192,123,0.18),transparent_68%)] transition-opacity duration-200 group-hover:opacity-100"
-            />
-
-            {/* Video viewport area with thumbnail, gray overlay, and centered play icon */}
-            <span className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[5px] border border-white/10 bg-ink-soft/90">
+            {/* Video viewport area with thumbnail, dark scrim, and centered play stamp */}
+            <span className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[4px] border border-white/12 bg-ink-soft">
               <Image
                 src={thumbnailSrc}
                 alt=""
                 aria-hidden="true"
                 fill
                 sizes={fullWidth ? "95vw" : "(min-width: 1024px) 22vw, 90vw"}
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                className="object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-neutral-700/55 transition-colors duration-200 group-hover:bg-neutral-700/40"
+                className="pointer-events-none absolute inset-0 bg-onyx/45 transition-colors duration-200 group-hover:bg-onyx/30"
               />
-              <span className="relative z-10 inline-flex size-[clamp(3rem,18cqw,4.5rem)] items-center justify-center rounded-full border border-clay/75 bg-onyx/65 text-clay shadow-md backdrop-blur-xs transition-all duration-200 group-hover:scale-110 group-hover:bg-clay group-hover:text-onyx">
+              <span
+                className="relative z-10 inline-flex size-[clamp(3rem,18cqw,4.5rem)] items-center justify-center rounded-full border-2 border-clay bg-onyx/85 text-clay shadow-[3px_3px_0_0_var(--autumn-leaf)] transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:bg-clay group-hover:text-onyx"
+                style={{
+                  transform:
+                    "translate3d(calc(var(--tilt-px, 0) * 6px), calc(var(--tilt-py, 0) * 6px), 0)",
+                }}
+              >
                 <PlayIcon
                   className="size-[clamp(1.25rem,7cqw,1.9rem)] translate-x-[1.5px] fill-current"
                   aria-hidden="true"
@@ -213,11 +206,11 @@ export function HeroVideoTrigger({
               aria-hidden="true"
               className="relative mt-[clamp(0.65rem,3.5cqw,1rem)] flex w-full items-center gap-[clamp(0.4rem,2.5cqw,0.65rem)]"
             >
-              <Volume2Icon className="size-[clamp(0.85rem,4cqw,1.1rem)] shrink-0 text-paper/45" />
+              <Volume2Icon className="size-[clamp(0.85rem,4cqw,1.1rem)] shrink-0 text-paper/55" />
               <span className="h-[clamp(0.25rem,1.2cqw,0.35rem)] flex-1 overflow-hidden rounded-full bg-white/15">
                 <span className="block h-full w-1/3 rounded-full bg-clay transition-all duration-300 group-hover:w-1/2" />
               </span>
-              <Maximize2Icon className="size-[clamp(0.75rem,3.5cqw,1rem)] shrink-0 text-paper/45" />
+              <Maximize2Icon className="size-[clamp(0.75rem,3.5cqw,1rem)] shrink-0 text-paper/55" />
             </span>
 
             {/* Bottom-center label (inverse viewport scaling: grows as screen narrows) */}
@@ -225,7 +218,7 @@ export function HeroVideoTrigger({
               {buttonLabel}
             </span>
           </button>
-        </AnimatedBorder>
+        </TactileTiltCard>
       </div>
 
       {/* Full-screen theater video overlay portaled to body so it always stacks above the sticky header */}

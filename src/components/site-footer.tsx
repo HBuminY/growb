@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRightIcon, MessageSquareIcon } from "lucide-react";
 
 import { ButtonLink } from "@/components/button-link";
+import { MagneticCta } from "@/components/wow/magnetic-cta";
 import {
   GrowBHoneycombWatermark,
   GrowBLogo,
@@ -33,18 +34,22 @@ export function SiteFooter() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <ButtonLink href={pages.contact.path}>
-              <span>Görüşme isteyin</span>
-              <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
-            </ButtonLink>
-            <ButtonLink href={whatsappUrl} variant="inverse">
-              <MessageSquareIcon
-                data-icon="inline-start"
-                className="text-clay"
-                aria-hidden="true"
-              />
-              <span>WhatsApp</span>
-            </ButtonLink>
+            <MagneticCta>
+              <ButtonLink href={pages.contact.path}>
+                <span>Görüşme isteyin</span>
+                <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
+              </ButtonLink>
+            </MagneticCta>
+            <MagneticCta>
+              <ButtonLink href={whatsappUrl} variant="inverse">
+                <MessageSquareIcon
+                  data-icon="inline-start"
+                  className="text-clay"
+                  aria-hidden="true"
+                />
+                <span>WhatsApp</span>
+              </ButtonLink>
+            </MagneticCta>
           </div>
         </div>
 

@@ -116,6 +116,7 @@
     @apply bg-background text-foreground;
     font-size: clamp(1rem, calc(1.22rem - 0.35vw), 1.15rem);
     line-height: 1.55;
+    overflow-x: clip;
   }
 
   @media (max-width: 767px), (max-aspect-ratio: 4/5) {
@@ -248,12 +249,59 @@
   }
 }
 
+/* GrowB Wow Motion Tokens & Editorial Effects */
+:root {
+  --t-quick: 0.22s;
+  --t-base: 0.55s;
+  --t-epic: 1.1s;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Native CSS scroll-driven progress rail where supported */
+@keyframes wow-scroll-scale {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .wow-scroll-progress {
+    animation: wow-scroll-scale linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* Kinetic action row marquee track */
+@keyframes wow-ribbon-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-25%, 0, 0);
+  }
+}
+
+.wow-ribbon-track {
+  animation: wow-ribbon-scroll 14s linear infinite;
+}
+
+/* Focus-isolated service cells on hover-capable pointers */
+@media (hover: hover) {
+  .wow-service-grid:has(.wow-service-card:hover) .wow-service-card:not(:hover) {
+    opacity: 0.78;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *:not(.marquee-track):not(.marquee-track-reverse):not(.animated-border-beam):not([data-slot="accordion-content"]):not([data-slot="accordion-trigger-icon"]):not(.mobile-smooth-transition),
+  *,
   *::before,
   *::after {
-    animation: none !important;
-    transition: none !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
 }
