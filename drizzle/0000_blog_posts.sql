@@ -14,7 +14,7 @@ CREATE TABLE `blog_posts` (
 	`title` varchar(300) NOT NULL,
 	`writer` varchar(120) NOT NULL,
 	`content` longtext NOT NULL,
-	`created_at` timestamp(0) NOT NULL DEFAULT (now()),
+	`created_at` timestamp(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
 	CONSTRAINT `blog_posts_id` PRIMARY KEY(`id`),
 	CONSTRAINT `blog_posts_slug_unique` UNIQUE(`slug`)
 );

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/migrate-on-build.mjs && next build",
+    "build": "next build && node scripts/copy-drizzle-standalone.mjs",
     "start": "next start",
     "lint": "eslint",
     "indexnow": "node scripts/ping-indexnow.mjs",

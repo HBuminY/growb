@@ -1,7 +1,8 @@
 /**
  * Tables for the Hostinger MySQL database.
  * Drizzle Kit reads this file. After a table change, run `npm run db:generate`.
- * `npm run build` applies the SQL in drizzle/ when MySQL credentials are set.
+ * The server applies the SQL in drizzle/ when it starts and MySQL credentials are set.
+ * Hostinger's build runner cannot reach the database, so the build does not migrate.
  * List order uses `blog_posts_created_idx`. Search uses a FULLTEXT index in
  * custom SQL migrations: Drizzle Kit has no FULLTEXT builder.
  */
